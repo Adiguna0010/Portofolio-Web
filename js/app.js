@@ -932,65 +932,86 @@
     window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
     updateScrollTelemetry();
 
-    // Cinematic Train-Window Opening Sequence (Stage 1 -> 2 -> 3 Portrait Reveal)
-    const trainHero = document.getElementById('train-hero');
-    const trainProgress = document.getElementById('train-progress-fill');
-    const trainReplayBtn = document.getElementById('train-replay-btn');
-    const trainSkipBtn = document.getElementById('train-skip-btn');
-    let introTimers = [];
-    let progressRaf = null;
+    // Interactive Scroll-Driven Train-Window Zoom-Through & Portrait Reveal
+    const cinemaSection = document.getElementById('scroll-cinema');
+    const cinemaWindow = document.getElementById('cinema-window');
+    const cinemaIntro = document.getElementById('cinema-intro');
+    const cinemaReveal = document.getElementById('cinema-reveal');
+    const cinemaLandscape = document.getElementById('cinema-landscape');
+    const cinemaAtmosphere = document.getElementById('cinema-atmosphere');
+    const cinemaBg = document.getElementById('cinema-bg');
+    const scrollCueBtn = document.getElementById('cinema-scroll-cue');
 
-    function clearTrainTimers() {
-      introTimers.forEach((id) => clearTimeout(id));
-      introTimers = [];
-      if (progressRaf) {
-        cancelAnimationFrame(progressRaf);
-        progressRaf = null;
+    function clamp01(v) {
+      return Math.min(1, Math.max(0, v));
+    }
+
+    function updateScrollCinema() {
+      if (!cinemaSection) return;
+      const rect = cinemaSection.getBoundingClientRect();
+      const maxScroll = Math.max(1, cinemaSection.offsetHeight - window.innerHeight);
+      const progress = clamp01(-rect.top / maxScroll);
+
+      // 1. Train window smoothly zooms outward as user scrolls (0% -> 46%)
+      const winP = clamp01(progress / 0.46);
+      if (cinemaWindow) {
+        const scale = 1 + winP * 1.15;
+        cinemaWindow.style.transform = `scale(${scale.toFixed(4)})`;
+        cinemaWindow.style.opacity = String((1 - winP).toFixed(3));
+      }
+
+      // 2. Opening title gently lifts and fades out as user enters window (0% -> 36%)
+      const introP = clamp01(progress / 0.36);
+      if (cinemaIntro) {
+        cinemaIntro.style.opacity = String((1 - introP).toFixed(3));
+        cinemaIntro.style.transform = `translateY(${(-introP * 36).toFixed(1)}px) scale(${(1 + introP * 0.06).toFixed(4)})`;
+        cinemaIntro.style.pointerEvents = introP > 0.75 ? 'none' : 'auto';
+      }
+
+      // 3. Single natural landscape glides smoothly deeper (no sudden image swap)
+      if (cinemaLandscape) {
+        const bgScale = 1.03 + progress * 0.14;
+        const bgBright = 0.88 - progress * 0.24;
+        cinemaLandscape.style.transform = `scale(${bgScale.toFixed(4)})`;
+        cinemaLandscape.style.filter = `contrast(1.04) brightness(${bgBright.toFixed(3)}) saturate(1.06)`;
+      }
+      if (cinemaAtmosphere) {
+        const atmoOpacity = 0.28 + progress * 0.68;
+        cinemaAtmosphere.style.opacity = String(atmoOpacity.toFixed(3));
+      }
+
+      // 4. Portrait & profile emerge seamlessly over the same natural horizon (42% -> 82%)
+      const revP = clamp01((progress - 0.42) / 0.40);
+      if (cinemaReveal) {
+        cinemaReveal.style.opacity = String(revP.toFixed(3));
+        cinemaReveal.style.transform = `translateY(${((1 - revP) * 32).toFixed(1)}px)`;
+        cinemaReveal.classList.toggle('is-interactive', revP > 0.35);
       }
     }
 
-    function finishTrainIntro() {
-      clearTrainTimers();
-      if (trainHero) trainHero.setAttribute('data-stage', '4');
-      if (trainProgress) trainProgress.style.width = '100%';
-    }
-
-    function playTrainIntro() {
-      if (!trainHero) return;
-      clearTrainTimers();
-      trainHero.setAttribute('data-stage', '1');
-      if (trainProgress) trainProgress.style.width = '0%';
-
-      const totalMs = 5200;
-      const startTs = performance.now();
-
-      function tick(now) {
-        const elapsed = now - startTs;
-        const pct = Math.min(100, (elapsed / totalMs) * 100);
-        if (trainProgress) trainProgress.style.width = `${pct}%`;
-        if (elapsed < totalMs) {
-          progressRaf = requestAnimationFrame(tick);
-        }
-      }
-      progressRaf = requestAnimationFrame(tick);
-
-      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '2'), 1700));
-      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '3a'), 2700));
-      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '3b'), 3800));
-      introTimers.push(setTimeout(finishTrainIntro, totalMs));
-    }
-
-    if (trainReplayBtn) {
-      trainReplayBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        playTrainIntro();
+    if (scrollCueBtn && cinemaSection) {
+      scrollCueBtn.addEventListener('click', () => {
+        const maxScroll = Math.max(0, cinemaSection.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: cinemaSection.offsetTop + maxScroll * 0.88, behavior: 'smooth' });
       });
     }
-    if (trainSkipBtn) {
-      trainSkipBtn.addEventListener('click', finishTrainIntro);
+
+    // Subtle pointer parallax on the natural landscape (desktop only)
+    if (cinemaBg && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          const nx = (e.clientX / window.innerWidth - 0.5) * -14;
+          const ny = (e.clientY / window.innerHeight - 0.5) * -10;
+          cinemaBg.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
     }
 
-    playTrainIntro();
+    window.addEventListener('scroll', updateScrollCinema, { passive: true });
+    window.addEventListener('resize', updateScrollCinema, { passive: true });
+    updateScrollCinema();
   }
 
   document.addEventListener('DOMContentLoaded', init);

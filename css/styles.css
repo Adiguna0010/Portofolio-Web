@@ -1885,82 +1885,63 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Cinematic Train-Window Zoom-Through Hero (Matches MP4 Reference) ---------- */
-.train-hero {
+/* ---------- Interactive Scroll-Driven Train-Window Hero (Seamless Nature) ---------- */
+.scroll-cinema {
   position: relative;
-  width: 100%;
+  height: 230vh;
+  background: #08080a;
+}
+
+.cinema-sticky {
+  position: sticky;
+  top: var(--header-h);
   height: calc(100svh - var(--header-h));
-  min-height: 600px;
-  max-height: 940px;
-  background: #070605;
+  min-height: 580px;
+  width: 100%;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 107, 26, 0.22);
+  background: #08080a;
 }
 
-/* Full-Bleed Background Moving Landscape */
-.train-bg-layer {
+/* Single Continuous Natural Landscape (No Sudden Cuts) */
+.cinema-bg {
   position: absolute;
-  inset: 0;
+  inset: -4%;
   z-index: 1;
-  overflow: hidden;
+  will-change: transform;
 }
 
-.train-pan-track {
-  position: absolute;
-  inset: -2% 0;
-  display: flex;
-  width: 240%;
-  height: 104%;
-  animation: train-pan-left 16s linear infinite;
-  transition: opacity 0.9s var(--ease), transform 1.2s var(--ease);
-}
-
-.train-pan-img {
-  width: 50%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-  filter: contrast(1.06) brightness(0.84) saturate(1.06);
-}
-
-.train-pan-img-mirror {
-  transform: scaleX(-1);
-}
-
-.train-far-layer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1s var(--ease), transform 1.6s var(--ease);
-  transform: scale(1.08);
-}
-
-.train-far-img {
+.cinema-landscape {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 55%;
-  filter: contrast(1.08) brightness(0.76);
+  object-position: center 58%;
+  transform: scale(1.03);
+  filter: contrast(1.04) brightness(0.88) saturate(1.08);
+  will-change: transform, filter;
 }
 
-.train-vignette {
+.cinema-atmosphere {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 75% 75% at 50% 48%, transparent 35%, rgba(6, 6, 8, 0.72) 100%);
+  background:
+    radial-gradient(ellipse 68% 60% at 72% 46%, rgba(255, 107, 26, 0.14), transparent 64%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.18) 0%, rgba(8, 8, 10, 0.35) 55%, rgba(8, 8, 10, 0.72) 100%);
+  opacity: 0.28;
+  will-change: opacity;
   pointer-events: none;
 }
 
-/* Physical Metallic Train Window Frame (Zooms Through in Stage 2) */
-.train-window-shell {
+/* Physical Metallic Train Window Aperture (Scrolls Open Smoothly) */
+.cinema-window {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: grid;
-  grid-template-columns: 78px 1fr 78px;
-  grid-template-rows: 1fr 68px;
+  grid-template-columns: 74px 1fr 74px;
+  grid-template-rows: 1fr 56px;
   pointer-events: none;
   transform-origin: center 46%;
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 
 .train-side {
@@ -1971,13 +1952,13 @@ a {
 .train-side-left {
   grid-column: 1 / 2;
   background: linear-gradient(90deg, #070605 0%, #17110d 72%, #3a2617 92%, #090807 100%);
-  box-shadow: inset -2px 0 0 rgba(255, 165, 92, 0.28);
+  box-shadow: inset -2px 0 0 rgba(255, 165, 92, 0.26);
 }
 
 .train-side-right {
   grid-column: 3 / 4;
   background: linear-gradient(270deg, #070605 0%, #17110d 72%, #3a2617 92%, #090807 100%);
-  box-shadow: inset 2px 0 0 rgba(255, 165, 92, 0.28);
+  box-shadow: inset 2px 0 0 rgba(255, 165, 92, 0.26);
 }
 
 .train-center-aperture {
@@ -1987,7 +1968,6 @@ a {
   overflow: hidden;
 }
 
-/* Rounded bottom metallic bezel cutout using large box-shadow mask */
 .train-bezel-ring {
   position: absolute;
   inset: -40px 0 0 0;
@@ -1996,10 +1976,10 @@ a {
   border-top: none;
   box-shadow:
     0 0 0 90px #090807,
-    inset 0 -3px 0 rgba(255, 168, 96, 0.42),
-    inset 3px 0 0 rgba(255, 168, 96, 0.25),
-    inset -3px 0 0 rgba(255, 168, 96, 0.25),
-    inset 0 0 42px rgba(0, 0, 0, 0.55);
+    inset 0 -3px 0 rgba(255, 168, 96, 0.38),
+    inset 3px 0 0 rgba(255, 168, 96, 0.22),
+    inset -3px 0 0 rgba(255, 168, 96, 0.22),
+    inset 0 0 42px rgba(0, 0, 0, 0.45);
 }
 
 .train-bottom-sill-frame {
@@ -2007,12 +1987,12 @@ a {
   grid-row: 2 / 3;
   position: relative;
   background: linear-gradient(180deg, #21160e 0%, #0b0908 100%);
-  border-top: 1px solid rgba(255, 165, 92, 0.35);
+  border-top: 1px solid rgba(255, 165, 92, 0.32);
 }
 
 .train-rivets {
   position: absolute;
-  top: 8px;
+  top: 10px;
   left: 88px;
   right: 88px;
   display: flex;
@@ -2026,10 +2006,10 @@ a {
   background: radial-gradient(circle at 35% 35%, #6e523a, #16100b);
 }
 
-/* Stage 1 Centered Copy Inside Window */
-.train-stage-1-copy {
+/* Opening Title Inside Window */
+.cinema-intro {
   position: absolute;
-  inset: 0 0 68px 0;
+  inset: 0 0 40px 0;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -2037,8 +2017,7 @@ a {
   justify-content: center;
   text-align: center;
   padding: 24px;
-  pointer-events: none;
-  transition: opacity 0.65s var(--ease), transform 0.85s var(--ease);
+  will-change: transform, opacity;
 }
 
 .train-glass-pill {
@@ -2057,7 +2036,7 @@ a {
 }
 
 .train-window-headline {
-  margin: 0;
+  margin: 0 0 28px;
   font-size: clamp(2.6rem, 6.2vw, 5.2rem);
   font-weight: 800;
   line-height: 1.04;
@@ -2070,7 +2049,7 @@ a {
 
 .tw-light {
   color: #f4f4f5;
-  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.68);
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.62);
 }
 
 .tw-orange {
@@ -2078,78 +2057,42 @@ a {
   text-shadow: 0 10px 36px rgba(255, 107, 26, 0.35);
 }
 
-/* Stage 3a & 3b: Kinetic Typography Beats (Matching MP4 00:02–00:04) */
-.train-kinetic-layer {
-  position: absolute;
-  inset: 0 0 68px 0;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  background: rgba(8, 8, 10, 0.82);
-  backdrop-filter: blur(10px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s var(--ease);
-}
-
-.kinetic-beat {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.28em;
-  flex-wrap: wrap;
-  text-align: center;
-  padding: 0 24px;
-  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  opacity: 0;
-  transform: translateY(16px) scale(0.96);
-  transition: opacity 0.42s var(--ease), transform 0.52s var(--ease);
-}
-
-.kb-white {
-  color: #ffffff;
-}
-
-.kb-orange {
-  color: var(--accent);
-}
-
-.kinetic-live-pill {
+.cinema-scroll-cue {
   display: inline-flex;
   align-items: center;
-  gap: 0.24em;
-  padding: 20px 54px;
+  gap: 8px;
+  padding: 10px 20px;
   border-radius: var(--radius-full);
-  background: rgba(16, 16, 20, 0.92);
-  border: 1px solid rgba(255, 107, 26, 0.55);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 20px 70px rgba(255, 107, 26, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(12, 12, 16, 0.58);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f4f5;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.22s var(--ease);
 }
 
-/* Stage 4: Final Portrait Hero Reveal */
-.train-final-reveal {
+.cinema-scroll-cue:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  transform: translateY(2px);
+}
+
+/* Seamless Portrait Reveal Over Same Natural Horizon */
+.cinema-reveal {
   position: absolute;
-  inset: 0 0 68px 0;
-  z-index: 6;
+  inset: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   opacity: 0;
+  transform: translateY(28px);
   pointer-events: none;
-  transition: opacity 0.85s var(--ease);
+  will-change: transform, opacity;
 }
 
-.train-final-backdrop {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 62% 60% at 74% 48%, rgba(255, 107, 26, 0.16), transparent 62%),
-    linear-gradient(125deg, rgba(8, 8, 10, 0.93) 0%, rgba(12, 12, 15, 0.82) 55%, rgba(8, 8, 10, 0.92) 100%);
-  z-index: 0;
+.cinema-reveal.is-interactive {
+  pointer-events: auto;
 }
 
 .train-reveal-grid {
@@ -2159,12 +2102,6 @@ a {
   grid-template-columns: 1.15fr 0.85fr;
   gap: clamp(28px, 4.5vw, 64px);
   align-items: center;
-}
-
-.train-reveal-copy {
-  transform: translateY(20px);
-  opacity: 0;
-  transition: transform 0.85s var(--ease) 0.12s, opacity 0.85s var(--ease) 0.12s;
 }
 
 .train-reveal-kicker {
@@ -2194,13 +2131,15 @@ a {
   line-height: 1.06;
   letter-spacing: -0.04em;
   color: #ffffff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
 }
 
 .train-reveal-lead {
   margin: 0 0 26px;
   font-size: 16px;
   line-height: 1.72;
-  color: #c7c7ce;
+  color: #e4e4e7;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
   max-width: 54ch;
 }
 
@@ -2219,11 +2158,11 @@ a {
   flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-muted);
+  color: #d4d4d8;
 }
 
 .train-reveal-meta strong {
-  color: #f4f4f5;
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -2234,9 +2173,6 @@ a {
 .train-reveal-portrait {
   display: flex;
   justify-content: flex-end;
-  transform: translateY(24px) scale(0.95);
-  opacity: 0;
-  transition: transform 0.95s var(--ease) 0.24s, opacity 0.95s var(--ease) 0.24s;
 }
 
 .train-portrait-card {
@@ -2249,15 +2185,15 @@ a {
   background: #0d0d10;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 28px 64px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(255, 107, 26, 0.22);
+    0 28px 64px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 107, 26, 0.24);
 }
 
 .train-portrait-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(8, 8, 10, 0.86) 100%);
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0.1) 0%, transparent 45%, rgba(8, 8, 10, 0.88) 100%);
   pointer-events: none;
 }
 
@@ -2266,6 +2202,7 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
+  filter: contrast(1.04) saturate(0.95) brightness(0.94);
 }
 
 .train-portrait-tag {
@@ -2280,7 +2217,7 @@ a {
   gap: 8px;
   padding: 8px 12px;
   border-radius: var(--radius-full);
-  background: rgba(8, 8, 10, 0.76);
+  background: rgba(8, 8, 10, 0.78);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-mono);
@@ -2297,147 +2234,25 @@ a {
   background: var(--accent);
 }
 
-/* Bottom Anchored Control Sill Bar */
-.train-bottom-bar {
+/* Soft bottom feather blending seamlessly into #08080a site body */
+.cinema-bottom-blend {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 68px;
-  z-index: 8;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: 0 28px;
-  background: rgba(10, 9, 9, 0.78);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.sill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  transition: color 0.18s var(--ease), opacity 0.25s var(--ease);
-  width: fit-content;
-}
-
-.sill-btn:hover {
-  color: var(--accent);
-}
-
-.sill-skip {
-  justify-self: end;
-}
-
-.sill-explore {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #f4f4f5;
-  letter-spacing: 0.02em;
-  transition: color 0.18s var(--ease), transform 0.18s var(--ease);
-}
-
-.sill-explore:hover {
-  color: var(--accent);
-  transform: translateY(2px);
-}
-
-.train-progress-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.train-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #ff6b1a, #ff9d5c);
-  box-shadow: 0 0 10px rgba(255, 107, 26, 0.65);
-  transition: width 0.2s linear;
-}
-
-/* ---------- Stage Transitions (1 -> 2 -> 3a -> 3b -> 4) ---------- */
-.train-hero[data-stage="2"] .train-window-shell {
-  transform: scale(1.75);
-  opacity: 0;
-}
-.train-hero[data-stage="2"] .train-stage-1-copy {
-  opacity: 0;
-  transform: scale(1.1);
-}
-.train-hero[data-stage="2"] .train-far-layer {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.train-hero[data-stage="3a"] .train-window-shell,
-.train-hero[data-stage="3b"] .train-window-shell,
-.train-hero[data-stage="4"] .train-window-shell {
-  transform: scale(1.75);
-  opacity: 0;
-}
-.train-hero[data-stage="3a"] .train-stage-1-copy,
-.train-hero[data-stage="3b"] .train-stage-1-copy,
-.train-hero[data-stage="4"] .train-stage-1-copy {
-  opacity: 0;
-}
-.train-hero[data-stage="3a"] .train-far-layer,
-.train-hero[data-stage="3b"] .train-far-layer,
-.train-hero[data-stage="4"] .train-far-layer {
-  opacity: 1;
-  transform: scale(1);
-}
-.train-hero[data-stage="3a"] .train-kinetic-layer,
-.train-hero[data-stage="3b"] .train-kinetic-layer {
-  opacity: 1;
-}
-.train-hero[data-stage="3a"] .kinetic-beat-a {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-.train-hero[data-stage="3b"] .kinetic-beat-b {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.train-hero[data-stage="4"] .train-final-reveal {
-  opacity: 1;
-  pointer-events: auto;
-}
-.train-hero[data-stage="4"] .train-reveal-copy,
-.train-hero[data-stage="4"] .train-reveal-portrait {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-.train-hero[data-stage="4"] .sill-skip {
-  opacity: 0;
+  height: 120px;
+  z-index: 6;
+  background: linear-gradient(180deg, transparent 0%, #08080a 100%);
   pointer-events: none;
 }
 
-@keyframes train-pan-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 @media (max-width: 960px) {
-  .train-hero {
-    height: auto;
-    min-height: calc(100svh - var(--header-h));
-    max-height: none;
+  .scroll-cinema {
+    height: 185vh;
   }
-  .train-window-shell {
+  .cinema-window {
     grid-template-columns: 18px 1fr 18px;
+    grid-template-rows: 1fr 38px;
   }
   .train-bezel-ring {
     border-radius: 0 0 28px 28px;
@@ -2446,23 +2261,15 @@ a {
   .train-rivets {
     display: none;
   }
-  .train-final-reveal {
-    position: relative;
-    inset: auto;
-    padding: 44px 0 96px;
-  }
   .train-reveal-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 22px;
   }
   .train-reveal-portrait {
     justify-content: flex-start;
   }
   .train-portrait-card {
-    max-width: 260px;
-  }
-  .train-bottom-bar {
-    padding: 0 16px;
+    max-width: 220px;
   }
 }
 

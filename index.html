@@ -19,7 +19,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a' stroke='%23ff6b1a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ff6b1a' font-family='monospace' font-size='26' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body>
   <!-- Vertical Scroll Telemetry Gauge (Desktop) -->
@@ -89,119 +89,83 @@
   </div>
 
   <main id="top">
-    <!-- Cinematic Train-Window Zoom-Through Hero (Matches MP4 Reference -> Portrait Reveal) -->
-    <section class="train-hero" id="train-hero" data-stage="1" aria-label="Pembukaan portofolio Adiguna Nugroho Halomoan">
-      <!-- Background Moving Landscape Layer (Full Bleed) -->
-      <div class="train-bg-layer" aria-hidden="true">
-        <div class="train-pan-track">
-          <img src="assets/train-dusk.jpg" alt="" class="train-pan-img" />
-          <img src="assets/train-dusk.jpg" alt="" class="train-pan-img train-pan-img-mirror" />
+    <!-- Interactive Scroll-Driven Train-Window Hero (Seamless Nature -> Portrait Reveal) -->
+    <section class="scroll-cinema" id="scroll-cinema" aria-label="Pembukaan interaktif portofolio Adiguna Nugroho Halomoan">
+      <div class="cinema-sticky">
+        <!-- Single Continuous Natural Landscape (No Abrupt Scene Cuts) -->
+        <div class="cinema-bg" id="cinema-bg" aria-hidden="true">
+          <img src="assets/train-dusk.jpg" alt="" class="cinema-landscape" id="cinema-landscape" />
+          <div class="cinema-atmosphere" id="cinema-atmosphere"></div>
         </div>
-        <div class="train-far-layer">
-          <img src="assets/train-far.jpg" alt="" class="train-far-img" />
-        </div>
-        <div class="train-vignette"></div>
-      </div>
 
-      <!-- Stage 1 & 2: Physical Metallic Train Window Frame (Zooms Through at Stage 2) -->
-      <div class="train-window-shell" aria-hidden="true">
-        <div class="train-side train-side-left"></div>
-        <div class="train-center-aperture">
-          <div class="train-bezel-ring"></div>
-        </div>
-        <div class="train-side train-side-right"></div>
-        <div class="train-bottom-sill-frame">
-          <div class="train-rivets">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <!-- Metallic Train Window Aperture (Zooms Smoothly Outward on Scroll) -->
+        <div class="cinema-window" id="cinema-window" aria-hidden="true">
+          <div class="train-side train-side-left"></div>
+          <div class="train-center-aperture">
+            <div class="train-bezel-ring"></div>
           </div>
-        </div>
-      </div>
-
-      <!-- Stage 1 Title Inside Train Window -->
-      <div class="train-stage-1-copy" aria-hidden="true">
-        <div class="train-glass-pill">Poltek Nuklir · Yogyakarta</div>
-        <p class="train-window-headline">
-          <span class="tw-light">Engineering</span>
-          <span class="tw-orange">in Motion</span>
-        </p>
-      </div>
-
-      <!-- Stage 3a & 3b: Kinetic Typography Beats (Inspired by MP4 00:02–00:04) -->
-      <div class="train-kinetic-layer" aria-hidden="true">
-        <div class="kinetic-beat kinetic-beat-a">
-          <span class="kb-white">Not just</span>
-          <span class="kb-orange">a prototype.</span>
-        </div>
-        <div class="kinetic-beat kinetic-beat-b">
-          <div class="kinetic-live-pill">
-            <span class="kb-white">It’s</span>
-            <span class="kb-orange">live.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stage 4: Final Full-Screen Portrait Hero Reveal -->
-      <div class="train-final-reveal">
-        <div class="train-final-backdrop" aria-hidden="true"></div>
-        <div class="container train-reveal-grid">
-          <div class="train-reveal-copy">
-            <span class="train-reveal-kicker" data-i18n="heroEyebrow">Elektronika Instrumentasi · Poltek Nuklir</span>
-            <h1 class="train-reveal-title" data-i18n="heroTitle">Adiguna Nugroho Halomoan</h1>
-            <p class="train-reveal-lead" data-i18n="heroLead">
-              Mahasiswa Elektronika Instrumentasi di Politeknik Teknologi Nuklir Indonesia (Yogyakarta). Berfokus pada perancangan sistem otomasi industri, instrumentasi kendali, perangkat IoT berbasis mikrokontroler, serta antarmuka web untuk mendukung riset dan dokumentasi teknis.
-            </p>
-            <div class="train-reveal-actions">
-              <a href="#projects" class="btn btn-primary" id="hero-cta-primary" data-i18n="heroCtaPrimary">Lihat Proyek</a>
-              <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary" data-i18n="heroCtaSecondary">Hubungi Saya</a>
-            </div>
-            <div class="train-reveal-meta">
-              <span><strong>Poltek Nuklir — BRIN</strong> · Yogyakarta</span>
-              <span class="meta-sep" aria-hidden="true">/</span>
-              <span>NIM <strong>022400025</strong></span>
+          <div class="train-side train-side-right"></div>
+          <div class="train-bottom-sill-frame">
+            <div class="train-rivets">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
           </div>
+        </div>
 
-          <div class="train-reveal-portrait">
-            <div class="train-portrait-card">
-              <img
-                src="assets/adiguna-portrait.jpg"
-                alt="Potret Adiguna Nugroho Halomoan di depan panel daya dan otomasi industri"
-              />
-              <div class="train-portrait-tag">
-                <span>ADIGUNA N. H.</span>
-                <span class="tag-dot" aria-hidden="true"></span>
-                <span>022400025</span>
+        <!-- Opening Title Framed by Train Window (Scroll 0% -> 38%) -->
+        <div class="cinema-intro" id="cinema-intro">
+          <div class="train-glass-pill">Poltek Nuklir · Yogyakarta</div>
+          <p class="train-window-headline">
+            <span class="tw-light">Engineering</span>
+            <span class="tw-orange">in Motion</span>
+          </p>
+          <button type="button" class="cinema-scroll-cue" id="cinema-scroll-cue">
+            <span data-i18n="scrollEnter">Scroll untuk Masuk</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Seamless Portrait & Profile Reveal (Scroll 46% -> 100% Over Same Landscape) -->
+        <div class="cinema-reveal" id="cinema-reveal">
+          <div class="container train-reveal-grid">
+            <div class="train-reveal-copy">
+              <span class="train-reveal-kicker" data-i18n="heroEyebrow">Elektronika Instrumentasi · Poltek Nuklir</span>
+              <h1 class="train-reveal-title" data-i18n="heroTitle">Adiguna Nugroho Halomoan</h1>
+              <p class="train-reveal-lead" data-i18n="heroLead">
+                Mahasiswa Elektronika Instrumentasi di Politeknik Teknologi Nuklir Indonesia (Yogyakarta). Berfokus pada perancangan sistem otomasi industri, instrumentasi kendali, perangkat IoT berbasis mikrokontroler, serta antarmuka web untuk mendukung riset dan dokumentasi teknis.
+              </p>
+              <div class="train-reveal-actions">
+                <a href="#projects" class="btn btn-primary" id="hero-cta-primary" data-i18n="heroCtaPrimary">Lihat Proyek</a>
+                <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary" data-i18n="heroCtaSecondary">Hubungi Saya</a>
+              </div>
+              <div class="train-reveal-meta">
+                <span><strong>Poltek Nuklir — BRIN</strong> · Yogyakarta</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>NIM <strong>022400025</strong></span>
+              </div>
+            </div>
+
+            <div class="train-reveal-portrait">
+              <div class="train-portrait-card">
+                <img
+                  src="assets/adiguna-portrait.jpg"
+                  alt="Potret Adiguna Nugroho Halomoan di depan panel daya dan otomasi industri"
+                />
+                <div class="train-portrait-tag">
+                  <span>ADIGUNA N. H.</span>
+                  <span class="tag-dot" aria-hidden="true"></span>
+                  <span>022400025</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom Control Sill Bar (Always Anchored Cleanly) -->
-      <div class="train-bottom-bar">
-        <button type="button" class="sill-btn" id="train-replay-btn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-          </svg>
-          <span>Putar Ulang</span>
-        </button>
-
-        <a href="#console" class="sill-explore" id="sill-explore-link">
-          <span>Explore More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-        </a>
-
-        <button type="button" class="sill-btn sill-skip" id="train-skip-btn">
-          <span>Lewati Intro →</span>
-        </button>
-
-        <div class="train-progress-track" aria-hidden="true">
-          <div class="train-progress-fill" id="train-progress-fill"></div>
-        </div>
+        <!-- Soft Bottom Feather Merging Seamlessly Into Website Body -->
+        <div class="cinema-bottom-blend" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -596,8 +560,8 @@
   <!-- Toast notifications -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/storage.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/storage.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
