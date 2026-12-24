@@ -19,7 +19,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a' stroke='%23ff6b1a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ff6b1a' font-family='monospace' font-size='26' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <!-- Vertical Scroll Telemetry Gauge (Desktop) -->
@@ -32,7 +32,7 @@
   </aside>
   <!-- Header -->
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href="#top" class="brand" id="brand-link">
         <span class="brand-mark" aria-hidden="true">AN</span>
         <span class="brand-text">
@@ -89,16 +89,19 @@
   </div>
 
   <main id="top">
-    <!-- Interactive Scroll-Driven Train-Window Hero (Seamless Nature -> Portrait Reveal) -->
+    <!-- Interactive Scroll/Touch Train-Window Hero (Seamless Nature -> Journey -> Portrait Reveal) -->
     <section class="scroll-cinema" id="scroll-cinema" aria-label="Pembukaan interaktif portofolio Adiguna Nugroho Halomoan">
       <div class="cinema-sticky">
-        <!-- Single Continuous Natural Landscape (No Abrupt Scene Cuts) -->
+        <!-- Single Continuous Natural Landscape (Glides Horizontally Like Moving Train) -->
         <div class="cinema-bg" id="cinema-bg" aria-hidden="true">
-          <img src="assets/train-dusk.jpg" alt="" class="cinema-landscape" id="cinema-landscape" />
+          <div class="cinema-pan-strip" id="cinema-pan-strip">
+            <img src="assets/train-dusk.jpg" alt="" class="cinema-landscape" id="cinema-landscape" />
+            <img src="assets/train-dusk.jpg" alt="" class="cinema-landscape cinema-landscape-mirror" />
+          </div>
           <div class="cinema-atmosphere" id="cinema-atmosphere"></div>
         </div>
 
-        <!-- Metallic Train Window Aperture (Zooms Smoothly Outward on Scroll) -->
+        <!-- Metallic Train Window Aperture (Zooms Smoothly Outward) -->
         <div class="cinema-window" id="cinema-window" aria-hidden="true">
           <div class="train-side train-side-left"></div>
           <div class="train-center-aperture">
@@ -112,7 +115,7 @@
           </div>
         </div>
 
-        <!-- Opening Title Framed by Train Window (Scroll 0% -> 38%) -->
+        <!-- Opening Title Framed by Train Window -->
         <div class="cinema-intro" id="cinema-intro">
           <div class="train-glass-pill">Poltek Nuklir · Yogyakarta</div>
           <p class="train-window-headline">
@@ -120,12 +123,19 @@
             <span class="tw-orange">in Motion</span>
           </p>
           <button type="button" class="cinema-scroll-cue" id="cinema-scroll-cue">
-            <span data-i18n="scrollEnter">Scroll untuk Masuk</span>
+            <span data-i18n="scrollEnter">Sentuh atau Scroll untuk Memulai</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <polyline points="19 12 12 19 5 12"></polyline>
             </svg>
           </button>
+        </div>
+
+        <!-- Mid-Journey Short Narrative Sentence (Appears While Passing Through Window) -->
+        <div class="cinema-journey" id="cinema-journey" aria-hidden="true">
+          <p class="cinema-journey-line" data-i18n="journeyLine">
+            Dari presisi instrumentasi menuju otomasi nyata.
+          </p>
         </div>
 
         <!-- Seamless Portrait & Profile Reveal (Scroll 46% -> 100% Over Same Landscape) -->
@@ -560,8 +570,8 @@
   <!-- Toast notifications -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script src="js/data.js?v=5"></script>
-  <script src="js/storage.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/storage.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

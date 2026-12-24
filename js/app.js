@@ -932,69 +932,170 @@
     window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
     updateScrollTelemetry();
 
-    // Interactive Scroll-Driven Train-Window Zoom-Through & Portrait Reveal
+    // Interactive Scroll / Touch Train-Window Journey & Floating Header
+    const siteHeader = document.getElementById('site-header');
     const cinemaSection = document.getElementById('scroll-cinema');
+    const cinemaSticky = cinemaSection ? cinemaSection.querySelector('.cinema-sticky') : null;
     const cinemaWindow = document.getElementById('cinema-window');
     const cinemaIntro = document.getElementById('cinema-intro');
+    const cinemaJourney = document.getElementById('cinema-journey');
     const cinemaReveal = document.getElementById('cinema-reveal');
-    const cinemaLandscape = document.getElementById('cinema-landscape');
+    const cinemaPanStrip = document.getElementById('cinema-pan-strip');
     const cinemaAtmosphere = document.getElementById('cinema-atmosphere');
     const cinemaBg = document.getElementById('cinema-bg');
     const scrollCueBtn = document.getElementById('cinema-scroll-cue');
+
+    let journeyAnimating = false;
+    let journeyTriggered = false;
 
     function clamp01(v) {
       return Math.min(1, Math.max(0, v));
     }
 
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    function startInteractiveJourney() {
+      if (!cinemaSection || journeyAnimating) return;
+      const maxScroll = Math.max(0, cinemaSection.offsetHeight - window.innerHeight);
+      const targetY = cinemaSection.offsetTop + maxScroll * 0.94;
+      if (window.scrollY >= targetY - 20) return;
+
+      journeyAnimating = true;
+      journeyTriggered = true;
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      const duration = 2900; // smooth cinematic 2.9s train journey into profile
+      const startTime = performance.now();
+
+      function step(now) {
+        if (!journeyAnimating) return;
+        const tNorm = clamp01((now - startTime) / duration);
+        const eased = easeInOutCubic(tNorm);
+        window.scrollTo(0, startY + distance * eased);
+        if (tNorm < 1) {
+          requestAnimationFrame(step);
+        } else {
+          journeyAnimating = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
     function updateScrollCinema() {
+      if (siteHeader) {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+      }
       if (!cinemaSection) return;
       const rect = cinemaSection.getBoundingClientRect();
       const maxScroll = Math.max(1, cinemaSection.offsetHeight - window.innerHeight);
       const progress = clamp01(-rect.top / maxScroll);
 
-      // 1. Train window smoothly zooms outward as user scrolls (0% -> 46%)
-      const winP = clamp01(progress / 0.46);
+      // Reset trigger if user scrolls all the way back to top
+      if (window.scrollY <= 4 && !journeyAnimating) {
+        journeyTriggered = false;
+      }
+
+      // 1. Horizontal train departure pan + subtle depth zoom on single natural landscape
+      if (cinemaPanStrip) {
+        const panX = -(progress * 18); // smooth rightward travel feel
+        const scale = 1.02 + progress * 0.12;
+        cinemaPanStrip.style.transform = `translate3d(${panX.toFixed(2)}%, 0, 0) scale(${scale.toFixed(4)})`;
+      }
+      if (cinemaAtmosphere) {
+        const atmoOpacity = 0.26 + progress * 0.68;
+        cinemaAtmosphere.style.opacity = String(atmoOpacity.toFixed(3));
+      }
+
+      // 2. Opening title fades out quickly as train starts moving (0% -> 24%)
+      const introP = clamp01(progress / 0.24);
+      if (cinemaIntro) {
+        cinemaIntro.style.opacity = String((1 - introP).toFixed(3));
+        cinemaIntro.style.transform = `translateY(${(-introP * 30).toFixed(1)}px)`;
+        cinemaIntro.style.pointerEvents = introP > 0.7 ? 'none' : 'auto';
+      }
+
+      // 3. Short journey sentence appears while gliding through train window (22% -> 62%)
+      if (cinemaJourney) {
+        let jOpacity = 0;
+        if (progress > 0.18 && progress < 0.66) {
+          const inP = clamp01((progress - 0.18) / 0.16);
+          const outP = clamp01((0.66 - progress) / 0.16);
+          jOpacity = Math.min(inP, outP);
+        }
+        cinemaJourney.style.opacity = String(jOpacity.toFixed(3));
+        cinemaJourney.style.transform = `translateY(${((1 - jOpacity) * 18).toFixed(1)}px)`;
+      }
+
+      // 4. Metallic train window zooms smoothly outward past viewport (20% -> 64%)
+      const winP = clamp01((progress - 0.16) / 0.48);
       if (cinemaWindow) {
-        const scale = 1 + winP * 1.15;
+        const scale = 1 + winP * 1.25;
         cinemaWindow.style.transform = `scale(${scale.toFixed(4)})`;
         cinemaWindow.style.opacity = String((1 - winP).toFixed(3));
       }
 
-      // 2. Opening title gently lifts and fades out as user enters window (0% -> 36%)
-      const introP = clamp01(progress / 0.36);
-      if (cinemaIntro) {
-        cinemaIntro.style.opacity = String((1 - introP).toFixed(3));
-        cinemaIntro.style.transform = `translateY(${(-introP * 36).toFixed(1)}px) scale(${(1 + introP * 0.06).toFixed(4)})`;
-        cinemaIntro.style.pointerEvents = introP > 0.75 ? 'none' : 'auto';
-      }
-
-      // 3. Single natural landscape glides smoothly deeper (no sudden image swap)
-      if (cinemaLandscape) {
-        const bgScale = 1.03 + progress * 0.14;
-        const bgBright = 0.88 - progress * 0.24;
-        cinemaLandscape.style.transform = `scale(${bgScale.toFixed(4)})`;
-        cinemaLandscape.style.filter = `contrast(1.04) brightness(${bgBright.toFixed(3)}) saturate(1.06)`;
-      }
-      if (cinemaAtmosphere) {
-        const atmoOpacity = 0.28 + progress * 0.68;
-        cinemaAtmosphere.style.opacity = String(atmoOpacity.toFixed(3));
-      }
-
-      // 4. Portrait & profile emerge seamlessly over the same natural horizon (42% -> 82%)
-      const revP = clamp01((progress - 0.42) / 0.40);
+      // 5. Profile & portrait emerge seamlessly over same continuous landscape (60% -> 94%)
+      const revP = clamp01((progress - 0.60) / 0.34);
       if (cinemaReveal) {
         cinemaReveal.style.opacity = String(revP.toFixed(3));
-        cinemaReveal.style.transform = `translateY(${((1 - revP) * 32).toFixed(1)}px)`;
+        cinemaReveal.style.transform = `translateY(${((1 - revP) * 28).toFixed(1)}px)`;
         cinemaReveal.classList.toggle('is-interactive', revP > 0.35);
+      }
+      if (cinemaSticky) {
+        cinemaSticky.classList.toggle('is-revealed', revP > 0.35);
       }
     }
 
-    if (scrollCueBtn && cinemaSection) {
-      scrollCueBtn.addEventListener('click', () => {
-        const maxScroll = Math.max(0, cinemaSection.offsetHeight - window.innerHeight);
-        window.scrollTo({ top: cinemaSection.offsetTop + maxScroll * 0.88, behavior: 'smooth' });
+    // Trigger journey on button click OR touching/clicking anywhere on the initial train window
+    if (scrollCueBtn) {
+      scrollCueBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startInteractiveJourney();
       });
     }
+    if (cinemaSticky) {
+      cinemaSticky.addEventListener('click', (e) => {
+        if (window.scrollY < 100 && !e.target.closest('a, button')) {
+          startInteractiveJourney();
+        }
+      });
+    }
+
+    // Trigger journey automatically when user scrolls slightly downward from the top
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.deltaY > 6 && window.scrollY < 80 && !journeyTriggered && !journeyAnimating) {
+          e.preventDefault();
+          startInteractiveJourney();
+        } else if (e.deltaY < -10 && journeyAnimating) {
+          journeyAnimating = false; // allow user to cancel by scrolling up
+        }
+      },
+      { passive: false }
+    );
+
+    let touchStartY = 0;
+    window.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches[0]) touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!e.touches[0]) return;
+        const delta = touchStartY - e.touches[0].clientY;
+        if (delta > 14 && window.scrollY < 80 && !journeyTriggered && !journeyAnimating) {
+          startInteractiveJourney();
+        }
+      },
+      { passive: true }
+    );
 
     // Subtle pointer parallax on the natural landscape (desktop only)
     if (cinemaBg && window.matchMedia('(pointer: fine)').matches) {
