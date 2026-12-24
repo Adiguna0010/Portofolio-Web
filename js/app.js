@@ -931,6 +931,64 @@
     }
     window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
     updateScrollTelemetry();
+
+    // Cinematic Train-Window Opening Sequence (Stage 1 -> 2 -> 3 Portrait Reveal)
+    const trainHero = document.getElementById('train-hero');
+    const trainProgress = document.getElementById('train-progress-fill');
+    const trainReplayBtn = document.getElementById('train-replay-btn');
+    const trainSkipBtn = document.getElementById('train-skip-btn');
+    let introTimers = [];
+    let progressRaf = null;
+
+    function clearTrainTimers() {
+      introTimers.forEach((id) => clearTimeout(id));
+      introTimers = [];
+      if (progressRaf) {
+        cancelAnimationFrame(progressRaf);
+        progressRaf = null;
+      }
+    }
+
+    function finishTrainIntro() {
+      clearTrainTimers();
+      if (trainHero) trainHero.setAttribute('data-stage', '3');
+      if (trainProgress) trainProgress.style.width = '100%';
+    }
+
+    function playTrainIntro() {
+      if (!trainHero) return;
+      clearTrainTimers();
+      trainHero.setAttribute('data-stage', '1');
+      if (trainProgress) trainProgress.style.width = '0%';
+
+      const totalMs = 5400;
+      const startTs = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTs;
+        const pct = Math.min(100, (elapsed / totalMs) * 100);
+        if (trainProgress) trainProgress.style.width = `${pct}%`;
+        if (elapsed < totalMs) {
+          progressRaf = requestAnimationFrame(tick);
+        }
+      }
+      progressRaf = requestAnimationFrame(tick);
+
+      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '2'), 3000));
+      introTimers.push(setTimeout(finishTrainIntro, totalMs));
+    }
+
+    if (trainReplayBtn) {
+      trainReplayBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        playTrainIntro();
+      });
+    }
+    if (trainSkipBtn) {
+      trainSkipBtn.addEventListener('click', finishTrainIntro);
+    }
+
+    playTrainIntro();
   }
 
   document.addEventListener('DOMContentLoaded', init);

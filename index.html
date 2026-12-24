@@ -89,57 +89,117 @@
   </div>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-eyebrow" data-i18n="heroEyebrow">Elektronika Instrumentasi · Poltek Nuklir</div>
-          <h1 class="hero-title" data-i18n="heroTitle">Adiguna Nugroho Halomoan</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            Mahasiswa Elektronika Instrumentasi di Politeknik Teknologi Nuklir Indonesia (Yogyakarta). Berfokus pada perancangan sistem otomasi industri, instrumentasi kendali, perangkat IoT berbasis mikrokontroler, serta antarmuka web untuk mendukung riset dan dokumentasi teknis.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary" id="hero-cta-primary" data-i18n="heroCtaPrimary">Lihat Proyek</a>
-            <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary" data-i18n="heroCtaSecondary">Hubungi Saya</a>
-          </div>
-          <div class="hero-meta">
-            <div class="hero-meta-item">
-              <span class="hero-meta-label" data-i18n="metaInstitutionLabel">Institusi</span>
-              <span class="hero-meta-value" data-i18n="metaInstitutionValue">Poltek Nuklir — BRIN</span>
+    <!-- Cinematic Train-Window Opening Hero (Video Sequence -> Portrait Reveal) -->
+    <section class="train-hero" id="train-hero" data-stage="1" aria-label="Pembukaan portofolio Adiguna Nugroho Halomoan">
+      <div class="train-frame-outer">
+        <!-- Outer carriage dark pillars -->
+        <div class="train-pillar train-pillar-left" aria-hidden="true"></div>
+        <div class="train-pillar train-pillar-right" aria-hidden="true"></div>
+
+        <!-- Rounded metallic window aperture -->
+        <div class="train-window-bezel">
+          <div class="train-window-glass" id="train-window-glass">
+            <!-- Scene 1: Moving Java Dusk Railway -->
+            <div class="train-scene train-scene-1" aria-hidden="true">
+              <div class="train-pan-track">
+                <img src="assets/train-dusk.jpg" alt="" class="train-pan-img" />
+                <img src="assets/train-dusk.jpg" alt="" class="train-pan-img train-pan-img-mirror" />
+              </div>
+              <div class="train-pole-sweep"></div>
             </div>
-            <div class="hero-meta-item">
-              <span class="hero-meta-label" data-i18n="metaMajorLabel">Program Studi</span>
-              <span class="hero-meta-value" data-i18n="metaMajorValue">Elektronika Instrumentasi</span>
+
+            <!-- Scene 2: Decelerating Volcanic Twilight -->
+            <div class="train-scene train-scene-2" aria-hidden="true">
+              <img src="assets/train-far.jpg" alt="" class="train-far-img" />
             </div>
-            <div class="hero-meta-item">
-              <span class="hero-meta-label" data-i18n="metaFocusLabel">Fokus Utama</span>
-              <span class="hero-meta-value" data-i18n="metaFocusValue">Otomasi &amp; IoT</span>
+
+            <!-- Scene 3: Final Portrait Reveal (Adiguna Nugroho Halomoan) -->
+            <div class="train-scene train-scene-3">
+              <div class="train-reveal-backdrop" aria-hidden="true"></div>
+              <div class="train-reveal-grid">
+                <div class="train-reveal-copy">
+                  <span class="train-reveal-kicker" data-i18n="heroEyebrow">Elektronika Instrumentasi · Poltek Nuklir</span>
+                  <h1 class="train-reveal-title" data-i18n="heroTitle">Adiguna Nugroho Halomoan</h1>
+                  <p class="train-reveal-lead" data-i18n="heroLead">
+                    Mahasiswa Elektronika Instrumentasi di Politeknik Teknologi Nuklir Indonesia (Yogyakarta). Berfokus pada perancangan sistem otomasi industri, instrumentasi kendali, perangkat IoT berbasis mikrokontroler, serta antarmuka web untuk mendukung riset dan dokumentasi teknis.
+                  </p>
+                  <div class="train-reveal-actions">
+                    <a href="#projects" class="btn btn-primary" id="hero-cta-primary" data-i18n="heroCtaPrimary">Lihat Proyek</a>
+                    <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary" data-i18n="heroCtaSecondary">Hubungi Saya</a>
+                  </div>
+                  <div class="train-reveal-meta">
+                    <span><strong>Poltek Nuklir — BRIN</strong> · Yogyakarta</span>
+                    <span class="meta-sep" aria-hidden="true">/</span>
+                    <span>NIM <strong>022400025</strong></span>
+                  </div>
+                </div>
+                <div class="train-reveal-portrait">
+                  <div class="train-portrait-card">
+                    <img
+                      src="assets/adiguna-portrait.jpg"
+                      alt="Potret Adiguna Nugroho Halomoan di depan panel daya dan otomasi industri"
+                    />
+                    <div class="train-portrait-tag">
+                      <span>ADIGUNA N. H.</span>
+                      <span class="tag-dot" aria-hidden="true"></span>
+                      <span>022400025</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <!-- Kinetic Opening Titles (Scenes 1 & 2 only) -->
+            <div class="train-intro-overlay" aria-hidden="true">
+              <div class="train-intro-badge">Yogyakarta · Elektronika Instrumentasi</div>
+              <p class="train-intro-headline">
+                <span class="wipe-dark">Engineering</span>
+                <span class="wipe-accent">in Motion</span>
+              </p>
+              <p class="train-intro-sub">Politeknik Teknologi Nuklir Indonesia · BRIN</p>
+            </div>
+
+            <!-- Subtle glass reflection & vignette -->
+            <div class="train-glass-glare" aria-hidden="true"></div>
+            <div class="train-glass-vignette" aria-hidden="true"></div>
           </div>
         </div>
 
-        <div class="hero-portrait-wrap">
-          <div class="hero-portrait-frame">
-            <img
-              src="assets/adiguna-portrait.jpg"
-              alt="Potret Adiguna Nugroho Halomoan di depan panel daya dan otomasi industri"
-              width="390"
-              height="488"
-            />
+        <!-- Riveted Metallic Lower Window Sill -->
+        <div class="train-sill">
+          <div class="train-rivets" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
-          <div class="hero-caption">
-            <div>
-              <strong data-i18n="heroCaptionTitle">Adiguna Nugroho Halomoan</strong>
-              <span data-i18n="heroCaptionSub">Elektronika Instrumentasi</span>
-            </div>
-            <span class="hero-caption-code">022400025</span>
+          <div class="train-sill-bar">
+            <button type="button" class="sill-btn" id="train-replay-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Putar Ulang</span>
+            </button>
+
+            <a href="#console" class="sill-explore" id="sill-explore-link">
+              <span>Explore More</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+
+            <button type="button" class="sill-btn sill-skip" id="train-skip-btn">
+              <span>Lewati Intro →</span>
+            </button>
+          </div>
+          <div class="train-progress-track" aria-hidden="true">
+            <div class="train-progress-fill" id="train-progress-fill"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Tactile Rotary Quick-Access Console -->
-    <section class="console-section" aria-label="Navigasi cepat">
+    <section class="console-section" id="console" aria-label="Navigasi cepat">
       <div class="container">
         <div class="console-panel">
           <div class="dial-assembly">
