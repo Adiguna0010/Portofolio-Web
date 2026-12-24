@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adiguna Nugroho Halomoan — Portofolio Elektronika Instrumentasi &amp; IoT</title>
+  <meta
+    name="description"
+    content="Portofolio interaktif Adiguna Nugroho Halomoan — mahasiswa Elektronika Instrumentasi Politeknik Teknologi Nuklir Indonesia. Proyek otomasi industri, instrumentasi, IoT, dan kegiatan riset."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='28' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">AN</span>
+        <span class="brand-text">
+          <span class="brand-name">Adiguna Nugroho Halomoan</span>
+          <span class="brand-sub" data-i18n="brandSub">Elektronika Instrumentasi · Poltek Nuklir</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a href="#about" data-i18n="navAbout">Tentang</a>
+        <a href="#projects" data-i18n="navProjects">Proyek</a>
+        <a href="#activities" data-i18n="navActivities">Kegiatan</a>
+        <a href="#contact" data-i18n="navContact">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" id="lang-id" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="admin-toggle-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="admin-toggle-label" data-i18n="adminBtn">Mode Admin</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Action Banner (hidden until authenticated) -->
+  <div class="admin-banner" id="admin-banner" hidden>
+    <div class="container admin-banner-inner">
+      <div class="admin-banner-status">
+        <span class="admin-status-dot" aria-hidden="true"></span>
+        <span data-i18n="bannerText">Mode Admin aktif — perubahan dan foto tersimpan di browser ini (IndexedDB).</span>
+      </div>
+      <div class="admin-banner-actions">
+        <button type="button" class="btn-banner btn-banner-primary" id="banner-add-btn" data-i18n="bannerAdd">+ Tambah Entri</button>
+        <button type="button" class="btn-banner" id="banner-export-btn" data-i18n="bannerExport">Ekspor JSON</button>
+        <button type="button" class="btn-banner" id="banner-import-btn" data-i18n="bannerImport">Impor JSON</button>
+        <input type="file" id="import-json-input" accept="application/json" hidden />
+        <button type="button" class="btn-banner" id="banner-exit-btn" data-i18n="bannerExit">Keluar Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow" data-i18n="heroEyebrow">Elektronika Instrumentasi · Poltek Nuklir</div>
+          <h1 class="hero-title" data-i18n="heroTitle">Adiguna Nugroho Halomoan</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Mahasiswa Elektronika Instrumentasi di Politeknik Teknologi Nuklir Indonesia (Yogyakarta). Berfokus pada perancangan sistem otomasi industri, instrumentasi kendali, perangkat IoT berbasis mikrokontroler, serta antarmuka web untuk mendukung riset dan dokumentasi teknis.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" id="hero-cta-primary" data-i18n="heroCtaPrimary">Lihat Proyek</a>
+            <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary" data-i18n="heroCtaSecondary">Hubungi Saya</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="metaInstitutionLabel">Institusi</span>
+              <span class="hero-meta-value" data-i18n="metaInstitutionValue">Poltek Nuklir — BRIN</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="metaMajorLabel">Program Studi</span>
+              <span class="hero-meta-value" data-i18n="metaMajorValue">Elektronika Instrumentasi</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="metaFocusLabel">Fokus Utama</span>
+              <span class="hero-meta-value" data-i18n="metaFocusValue">Otomasi &amp; IoT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-frame">
+            <img
+              src="assets/adiguna-portrait.jpg"
+              alt="Potret Adiguna Nugroho Halomoan di depan panel daya dan otomasi industri"
+              width="390"
+              height="488"
+            />
+          </div>
+          <div class="hero-caption">
+            <div>
+              <strong data-i18n="heroCaptionTitle">Adiguna Nugroho Halomoan</strong>
+              <span data-i18n="heroCaptionSub">Elektronika Instrumentasi</span>
+            </div>
+            <span class="hero-caption-code">022400025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section class="section section-subtle" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-eyebrow" data-i18n="aboutEyebrow">Profil &amp; Latar Belakang</div>
+          <h2 class="section-title" style="margin-bottom: 20px;" data-i18n="aboutTitle">
+            Membangun sistem instrumentasi yang terukur dan aplikatif.
+          </h2>
+          <p data-i18n="aboutP1"></p>
+          <p data-i18n="aboutP2"></p>
+
+          <div class="credentials-list">
+            <div class="credential-row">
+              <div class="credential-year" data-i18n="cred1Year">2024 – Sekarang</div>
+              <div>
+                <div class="credential-title" data-i18n="cred1Title">Politeknik Teknologi Nuklir Indonesia</div>
+                <div class="credential-sub" data-i18n="cred1Sub">Program Studi Elektronika Instrumentasi · Yogyakarta</div>
+              </div>
+            </div>
+            <div class="credential-row">
+              <div class="credential-year" data-i18n="cred2Year">2025</div>
+              <div>
+                <div class="credential-title" data-i18n="cred2Title">Program Riset Mahasiswa Vokasi</div>
+                <div class="credential-sub" data-i18n="cred2Sub">Rekomendasi riset vokasi Politeknik Teknologi Nuklir Indonesia</div>
+              </div>
+            </div>
+            <div class="credential-row">
+              <div class="credential-year" data-i18n="cred3Year">Aktif</div>
+              <div>
+                <div class="credential-title" data-i18n="cred3Title">HIMA Einstein.com</div>
+                <div class="credential-sub" data-i18n="cred3Sub">Organisasi mahasiswa &amp; pengembangan website himpunan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow" data-i18n="skillsEyebrow">Bidang Keahlian</div>
+          <h2 class="section-title" style="margin-bottom: 20px;" data-i18n="skillsTitle">Kompetensi Teknis</h2>
+          <div class="skills-stack" id="skills-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section section-white" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow" data-i18n="projectsEyebrow">Karya Terpilih</div>
+            <h2 class="section-title" data-i18n="projectsTitle">Proyek Rekayasa &amp; Teknis</h2>
+            <p class="section-desc" data-i18n="projectsDesc">
+              Kumpulan proyek otomasi, instrumentasi, IoT, dan pengembangan web. Klik kartu untuk membuka galeri foto dan penjelasan teknis lengkap.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="add-project-btn" hidden data-i18n="addProjectBtn">
+            + Tambah Proyek
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter kategori proyek"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="search-input"
+              placeholder="Cari proyek atau teknologi..."
+              aria-label="Cari proyek atau teknologi"
+            />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section class="section section-subtle" id="activities">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow" data-i18n="activitiesEyebrow">Rekam Jejak</div>
+            <h2 class="section-title" data-i18n="activitiesTitle">Kegiatan, Riset &amp; Organisasi</h2>
+            <p class="section-desc" data-i18n="activitiesDesc">
+              Dokumentasi kegiatan laboratorium, program riset vokasi, dan kontribusi organisasi.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="add-activity-btn" hidden data-i18n="addActivityBtn">
+            + Tambah Kegiatan
+          </button>
+        </div>
+
+        <div class="timeline" id="activities-list"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-white" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-eyebrow" data-i18n="contactEyebrow">Kontak</div>
+          <h2 class="section-title" style="margin-bottom: 14px;" data-i18n="contactTitle">Mari berdiskusi atau berkolaborasi.</h2>
+          <p class="section-desc" data-i18n="contactDesc">
+            Terbuka untuk kolaborasi proyek instrumentasi, otomasi industri, IoT, maupun peluang magang dan riset.
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a class="contact-row" href="mailto:adigunanugrohoh3@gmail.com" id="contact-email-row">
+            <div>
+              <div class="contact-row-label" data-i18n="contactEmailLabel">Email</div>
+              <div class="contact-row-value" id="contact-email-value">adigunanugrohoh3@gmail.com</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+
+          <a class="contact-row" href="https://github.com/Adiguna0010" target="_blank" rel="noopener noreferrer" id="contact-github-link">
+            <div>
+              <div class="contact-row-label" data-i18n="contactGithubLabel">GitHub</div>
+              <div class="contact-row-value">github.com/Adiguna0010</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+
+          <a class="contact-row" href="https://instagram.com/adigunanugrohohalomoan" target="_blank" rel="noopener noreferrer" id="contact-instagram-link">
+            <div>
+              <div class="contact-row-label">Instagram</div>
+              <div class="contact-row-value">@adigunanugrohohalomoan</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+
+          <div class="contact-row">
+            <div>
+              <div class="contact-row-label" data-i18n="contactCampusLabel">Lokasi &amp; Kampus</div>
+              <div class="contact-row-value" data-i18n="contactCampusValue">Poltek Nuklir, Yogyakarta</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerNote">© 2026 Adiguna Nugroho Halomoan. Dibangun dengan HTML, CSS &amp; JS.</span>
+      <button type="button" class="btn-ghost btn-sm" id="reset-demo-btn" hidden data-i18n="footerReset">Reset Data Demo</button>
+    </div>
+  </footer>
+
+  <!-- Detail Modal (with interactive photo gallery) -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detail-modal-title">Detail</h3>
+        <button type="button" class="icon-btn" id="detail-close-x" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+      <div class="modal-footer" id="detail-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="login-modal-title" data-i18n="loginTitle">Masuk Mode Admin</h3>
+        <button type="button" class="icon-btn" id="login-close-x" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="login-form">
+        <div class="modal-body">
+          <p style="margin: 0 0 18px; font-size: 14px; color: var(--ink-secondary);" data-i18n="loginDesc"></p>
+          <div class="field">
+            <label for="login-pin-input" data-i18n="loginPassLabel">PIN / Kata Sandi Demo Lokal</label>
+            <input
+              type="password"
+              id="login-pin-input"
+              class="input"
+              placeholder="Masukkan PIN (default: 0224)"
+              autocomplete="off"
+            />
+            <span id="login-error" style="color: var(--danger); font-size: 12.5px; display: none;" data-i18n="loginError"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="login-cancel-btn" data-i18n="cancelBtn">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="login-submit-btn" data-i18n="loginSubmit">Aktifkan Mode Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Add / Edit Entry Modal -->
+  <div class="modal-backdrop" id="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="editor-modal-title">Tambah Proyek / Kegiatan</h3>
+        <button type="button" class="icon-btn" id="editor-close-x" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="editor-form">
+        <div class="modal-body">
+          <input type="hidden" id="entry-id" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="entry-type" data-i18n="fieldType">Jenis Entri</label>
+              <select id="entry-type" class="select">
+                <option value="project" data-i18n="typeProject">Proyek</option>
+                <option value="activity" data-i18n="typeActivity">Kegiatan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-status" data-i18n="fieldStatus">Status Publikasi</label>
+              <select id="entry-status" class="select">
+                <option value="published" data-i18n="statusPublished">Publik (Tampil)</option>
+                <option value="draft" data-i18n="statusDraft">Draf (Hanya Admin)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-category" data-i18n="fieldCategory">Kategori</label>
+              <select id="entry-category" class="select">
+                <option value="otomasi" data-i18n="catOtomasi">Otomasi Industri</option>
+                <option value="iot" data-i18n="catIot">IoT &amp; Embedded</option>
+                <option value="instrumentasi" data-i18n="catInstrumentasi">Instrumentasi</option>
+                <option value="web" data-i18n="catWeb">Web &amp; Software</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-date" data-i18n="fieldDate">Tanggal / Tahun</label>
+              <input type="text" id="entry-date" class="input" placeholder="2026" required />
+            </div>
+            <div class="field">
+              <label for="entry-role" data-i18n="fieldRole">Peran / Lokasi (Opsional)</label>
+              <input type="text" id="entry-role" class="input" placeholder="Mis. Perancang Kontrol · Yogyakarta" />
+            </div>
+            <div class="field">
+              <label for="entry-url" data-i18n="fieldExternalUrl">Tautan GitHub / Demo (Opsional)</label>
+              <input type="url" id="entry-url" class="input" placeholder="https://github.com/..." />
+            </div>
+            <div class="field form-full">
+              <label for="entry-tags" data-i18n="fieldTags">Tag Teknologi / Kata Kunci</label>
+              <input type="text" id="entry-tags" class="input" placeholder="Arduino Mega, HMI Nextion, IoT" />
+              <span class="field-hint" data-i18n="fieldTagsHint">Pisahkan dengan koma, mis. Arduino Mega, Nextion, IoT</span>
+            </div>
+
+            <!-- Bilingual content fields -->
+            <div class="form-full">
+              <div class="form-lang-tabs" role="tablist">
+                <button type="button" class="form-lang-tab active" data-form-lang="id" id="form-tab-id">Bahasa Indonesia (ID)</button>
+                <button type="button" class="form-lang-tab" data-form-lang="en" id="form-tab-en">English (EN)</button>
+              </div>
+
+              <div id="form-fields-id">
+                <div class="field" style="margin-bottom: 12px;">
+                  <label for="entry-title-id"><span data-i18n="fieldTitle">Judul</span> (ID) *</label>
+                  <input type="text" id="entry-title-id" class="input" required />
+                </div>
+                <div class="field" style="margin-bottom: 12px;">
+                  <label for="entry-summary-id"><span data-i18n="fieldSummary">Ringkasan Singkat</span> (ID) *</label>
+                  <textarea id="entry-summary-id" class="textarea" style="min-height: 70px;" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="entry-desc-id"><span data-i18n="fieldDescription">Penjelasan Lengkap</span> (ID) *</label>
+                  <textarea id="entry-desc-id" class="textarea" style="min-height: 120px;" required></textarea>
+                </div>
+              </div>
+
+              <div id="form-fields-en" hidden>
+                <div class="field" style="margin-bottom: 12px;">
+                  <label for="entry-title-en"><span data-i18n="fieldTitle">Title</span> (EN)</label>
+                  <input type="text" id="entry-title-en" class="input" placeholder="Opsional — jika kosong akan memakai versi ID" />
+                </div>
+                <div class="field" style="margin-bottom: 12px;">
+                  <label for="entry-summary-en"><span data-i18n="fieldSummary">Short Summary</span> (EN)</label>
+                  <textarea id="entry-summary-en" class="textarea" style="min-height: 70px;"></textarea>
+                </div>
+                <div class="field">
+                  <label for="entry-desc-en"><span data-i18n="fieldDescription">Full Description</span> (EN)</label>
+                  <textarea id="entry-desc-en" class="textarea" style="min-height: 120px;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multi-Image Drag & Drop Uploader -->
+            <div class="field form-full">
+              <label data-i18n="fieldImages">Upload Foto (Drag &amp; Drop Banyak Gambar)</label>
+              <div class="dropzone" id="image-dropzone" role="button" tabindex="0">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto; color: var(--accent);" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="dropzone-title" data-i18n="dropzoneTitle">Tarik &amp; lepas gambar di sini, atau klik untuk memilih file</p>
+                <p class="dropzone-sub" data-i18n="dropzoneSub">Mendukung JPG, PNG, WebP · Otomatis dikompres agar cepat &amp; hemat ruang</p>
+                <input type="file" id="image-file-input" accept="image/*" multiple hidden />
+              </div>
+              <div class="upload-grid" id="upload-grid"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="editor-cancel-btn" data-i18n="cancelBtn">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="editor-save-btn" data-i18n="saveBtn">Simpan Entri</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
