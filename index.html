@@ -17,11 +17,19 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='28' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a' stroke='%23ff6b1a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ff6b1a' font-family='monospace' font-size='26' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Vertical Scroll Telemetry Gauge (Desktop) -->
+  <aside class="scroll-gauge" aria-hidden="true">
+    <span class="scroll-gauge-value" id="scroll-gauge-value">00</span>
+    <div class="scroll-gauge-track">
+      <div class="scroll-gauge-fill" id="scroll-gauge-fill"></div>
+    </div>
+    <span class="scroll-gauge-label">POS</span>
+  </aside>
   <!-- Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
@@ -125,6 +133,54 @@
               <span data-i18n="heroCaptionSub">Elektronika Instrumentasi</span>
             </div>
             <span class="hero-caption-code">022400025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tactile Rotary Quick-Access Console -->
+    <section class="console-section" aria-label="Navigasi cepat">
+      <div class="container">
+        <div class="console-panel">
+          <div class="dial-assembly">
+            <div class="dial-ring" aria-hidden="true"></div>
+            <div class="dial-arc" id="dial-arc" aria-hidden="true"></div>
+            <button type="button" class="dial-knob" id="dial-knob-btn" title="Putar ke bagian berikutnya">
+              <span class="dial-knob-index" id="dial-knob-index">01</span>
+              <span class="dial-knob-sub" id="dial-knob-sub">DIAL</span>
+            </button>
+          </div>
+          <div class="dial-menu-col">
+            <div class="dial-menu-header">
+              <h2 class="dial-menu-title">Quick Access Dial</h2>
+              <span class="dial-menu-hint">Klik tombol di bawah atau putar dial tengah</span>
+            </div>
+            <div class="dial-items" id="dial-items">
+              <button type="button" class="dial-item-btn active" data-dial-index="0" data-dial-target="#top">
+                <span>Profil</span>
+                <span class="dial-num">01</span>
+              </button>
+              <button type="button" class="dial-item-btn" data-dial-index="1" data-dial-target="#about">
+                <span data-i18n="navAbout">Tentang</span>
+                <span class="dial-num">02</span>
+              </button>
+              <button type="button" class="dial-item-btn" data-dial-index="2" data-dial-target="#projects">
+                <span data-i18n="navProjects">Proyek</span>
+                <span class="dial-num">03</span>
+              </button>
+              <button type="button" class="dial-item-btn" data-dial-index="3" data-dial-target="#activities">
+                <span data-i18n="navActivities">Kegiatan</span>
+                <span class="dial-num">04</span>
+              </button>
+              <button type="button" class="dial-item-btn" data-dial-index="4" data-dial-target="#contact">
+                <span data-i18n="navContact">Kontak</span>
+                <span class="dial-num">05</span>
+              </button>
+              <button type="button" class="dial-item-btn" data-dial-index="5" data-dial-action="admin">
+                <span data-i18n="adminBtn">Mode Admin</span>
+                <span class="dial-num">06</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

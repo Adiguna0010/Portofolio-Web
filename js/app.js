@@ -847,6 +847,90 @@
         }
       }
     });
+
+    // Interactive Rotary Quick-Access Dial
+    const dialArc = document.getElementById('dial-arc');
+    const dialKnob = document.getElementById('dial-knob-btn');
+    const dialIndexEl = document.getElementById('dial-knob-index');
+    const dialButtons = Array.from(document.querySelectorAll('.dial-item-btn'));
+    let activeDialIndex = 0;
+
+    function setDialActive(index) {
+      activeDialIndex = ((index % dialButtons.length) + dialButtons.length) % dialButtons.length;
+      const deg = activeDialIndex * (360 / dialButtons.length);
+      if (dialArc) dialArc.style.transform = `rotate(${deg}deg)`;
+      if (dialIndexEl) dialIndexEl.textContent = String(activeDialIndex + 1).padStart(2, '0');
+      dialButtons.forEach((b, i) => b.classList.toggle('active', i === activeDialIndex));
+    }
+
+    dialButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        setDialActive(idx);
+        const action = btn.getAttribute('data-dial-action');
+        if (action === 'admin') {
+          handleAdminToggle();
+          return;
+        }
+        const target = btn.getAttribute('data-dial-target');
+        if (target) {
+          const el = document.querySelector(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      btn.addEventListener('mouseenter', () => {
+        if (dialArc) dialArc.style.transform = `rotate(${idx * (360 / dialButtons.length)}deg)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (dialArc) dialArc.style.transform = `rotate(${activeDialIndex * (360 / dialButtons.length)}deg)`;
+      });
+    });
+
+    if (dialKnob) {
+      dialKnob.addEventListener('click', () => {
+        const nextIdx = (activeDialIndex + 1) % dialButtons.length;
+        setDialActive(nextIdx);
+        const nextBtn = dialButtons[nextIdx];
+        const target = nextBtn?.getAttribute('data-dial-target');
+        if (target) {
+          const el = document.querySelector(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (nextBtn?.getAttribute('data-dial-action') === 'admin') {
+          handleAdminToggle();
+        }
+      });
+    }
+
+    // Vertical Scroll Telemetry Gauge
+    const gaugeVal = document.getElementById('scroll-gauge-value');
+    const gaugeFill = document.getElementById('scroll-gauge-fill');
+    const sectionOrder = [
+      { id: 'top', idx: 0 },
+      { id: 'about', idx: 1 },
+      { id: 'projects', idx: 2 },
+      { id: 'activities', idx: 3 },
+      { id: 'contact', idx: 4 }
+    ];
+
+    function updateScrollTelemetry() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
+      if (gaugeVal) gaugeVal.textContent = String(pct).padStart(2, '0');
+      if (gaugeFill) gaugeFill.style.height = `${Math.max(4, pct)}%`;
+
+      // Update dial active section cleanly while scrolling
+      let currentIdx = 0;
+      for (const s of sectionOrder) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
+          currentIdx = s.idx;
+        }
+      }
+      if (currentIdx !== activeDialIndex && activeDialIndex !== 5) {
+        setDialActive(currentIdx);
+      }
+    }
+    window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
+    updateScrollTelemetry();
   }
 
   document.addEventListener('DOMContentLoaded', init);
