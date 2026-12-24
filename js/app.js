@@ -951,7 +951,7 @@
 
     function finishTrainIntro() {
       clearTrainTimers();
-      if (trainHero) trainHero.setAttribute('data-stage', '3');
+      if (trainHero) trainHero.setAttribute('data-stage', '4');
       if (trainProgress) trainProgress.style.width = '100%';
     }
 
@@ -961,7 +961,7 @@
       trainHero.setAttribute('data-stage', '1');
       if (trainProgress) trainProgress.style.width = '0%';
 
-      const totalMs = 5400;
+      const totalMs = 5200;
       const startTs = performance.now();
 
       function tick(now) {
@@ -974,7 +974,9 @@
       }
       progressRaf = requestAnimationFrame(tick);
 
-      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '2'), 3000));
+      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '2'), 1700));
+      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '3a'), 2700));
+      introTimers.push(setTimeout(() => trainHero.setAttribute('data-stage', '3b'), 3800));
       introTimers.push(setTimeout(finishTrainIntro, totalMs));
     }
 
