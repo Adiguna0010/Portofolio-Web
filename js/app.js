@@ -932,7 +932,7 @@
     window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
     updateScrollTelemetry();
 
-    // Interactive Scroll / Touch Train-Window Journey & Floating Header
+    // True Auto-Run Interactive Train-Window Journey (No Scroll-Fighting!)
     const siteHeader = document.getElementById('site-header');
     const cinemaSection = document.getElementById('scroll-cinema');
     const cinemaSticky = cinemaSection ? cinemaSection.querySelector('.cinema-sticky') : null;
@@ -944,139 +944,140 @@
     const cinemaAtmosphere = document.getElementById('cinema-atmosphere');
     const cinemaBg = document.getElementById('cinema-bg');
     const scrollCueBtn = document.getElementById('cinema-scroll-cue');
+    const replayMiniBtn = document.getElementById('cinema-replay-mini');
 
-    let journeyAnimating = false;
-    let journeyTriggered = false;
+    let journeyProgress = 0; // 0 = inside train window, 1 = profile revealed
+    let journeyRaf = null;
+    let journeyRunning = false;
 
     function clamp01(v) {
       return Math.min(1, Math.max(0, v));
     }
 
-    function easeInOutCubic(x) {
-      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    function easeInOutQuart(x) {
+      return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
     }
 
-    function startInteractiveJourney() {
-      if (!cinemaSection || journeyAnimating) return;
-      const maxScroll = Math.max(0, cinemaSection.offsetHeight - window.innerHeight);
-      const targetY = cinemaSection.offsetTop + maxScroll * 0.94;
-      if (window.scrollY >= targetY - 20) return;
-
-      journeyAnimating = true;
-      journeyTriggered = true;
-      const startY = window.scrollY;
-      const distance = targetY - startY;
-      const duration = 2900; // smooth cinematic 2.9s train journey into profile
-      const startTime = performance.now();
-
-      function step(now) {
-        if (!journeyAnimating) return;
-        const tNorm = clamp01((now - startTime) / duration);
-        const eased = easeInOutCubic(tNorm);
-        window.scrollTo(0, startY + distance * eased);
-        if (tNorm < 1) {
-          requestAnimationFrame(step);
-        } else {
-          journeyAnimating = false;
-        }
-      }
-      requestAnimationFrame(step);
-    }
-
-    function updateScrollCinema() {
-      if (siteHeader) {
-        siteHeader.classList.toggle('scrolled', window.scrollY > 40);
-      }
-      if (!cinemaSection) return;
-      const rect = cinemaSection.getBoundingClientRect();
-      const maxScroll = Math.max(1, cinemaSection.offsetHeight - window.innerHeight);
-      const progress = clamp01(-rect.top / maxScroll);
-
-      // Reset trigger if user scrolls all the way back to top
-      if (window.scrollY <= 4 && !journeyAnimating) {
-        journeyTriggered = false;
-      }
+    function renderCinemaState(p) {
+      journeyProgress = clamp01(p);
 
       // 1. Horizontal train departure pan + subtle depth zoom on single natural landscape
       if (cinemaPanStrip) {
-        const panX = -(progress * 18); // smooth rightward travel feel
-        const scale = 1.02 + progress * 0.12;
+        const panX = -(journeyProgress * 22);
+        const scale = 1.02 + journeyProgress * 0.13;
         cinemaPanStrip.style.transform = `translate3d(${panX.toFixed(2)}%, 0, 0) scale(${scale.toFixed(4)})`;
       }
       if (cinemaAtmosphere) {
-        const atmoOpacity = 0.26 + progress * 0.68;
-        cinemaAtmosphere.style.opacity = String(atmoOpacity.toFixed(3));
+        cinemaAtmosphere.style.opacity = String((0.26 + journeyProgress * 0.68).toFixed(3));
       }
 
-      // 2. Opening title fades out quickly as train starts moving (0% -> 24%)
-      const introP = clamp01(progress / 0.24);
+      // 2. Opening title fades out cleanly as train departs (0 -> 0.25)
+      const introP = clamp01(journeyProgress / 0.25);
       if (cinemaIntro) {
         cinemaIntro.style.opacity = String((1 - introP).toFixed(3));
-        cinemaIntro.style.transform = `translateY(${(-introP * 30).toFixed(1)}px)`;
-        cinemaIntro.style.pointerEvents = introP > 0.7 ? 'none' : 'auto';
+        cinemaIntro.style.transform = `translateY(${(-introP * 28).toFixed(1)}px)`;
+        cinemaIntro.style.pointerEvents = introP > 0.65 ? 'none' : 'auto';
       }
 
-      // 3. Short journey sentence appears while gliding through train window (22% -> 62%)
+      // 3. Short journey sentence glides in & out mid-journey (0.18 -> 0.68)
       if (cinemaJourney) {
         let jOpacity = 0;
-        if (progress > 0.18 && progress < 0.66) {
-          const inP = clamp01((progress - 0.18) / 0.16);
-          const outP = clamp01((0.66 - progress) / 0.16);
+        if (journeyProgress > 0.16 && journeyProgress < 0.68) {
+          const inP = clamp01((journeyProgress - 0.16) / 0.16);
+          const outP = clamp01((0.68 - journeyProgress) / 0.16);
           jOpacity = Math.min(inP, outP);
         }
         cinemaJourney.style.opacity = String(jOpacity.toFixed(3));
         cinemaJourney.style.transform = `translateY(${((1 - jOpacity) * 18).toFixed(1)}px)`;
       }
 
-      // 4. Metallic train window zooms smoothly outward past viewport (20% -> 64%)
-      const winP = clamp01((progress - 0.16) / 0.48);
+      // 4. Metallic train window zooms smoothly outward past viewport (0.20 -> 0.72)
+      const winP = clamp01((journeyProgress - 0.18) / 0.52);
       if (cinemaWindow) {
-        const scale = 1 + winP * 1.25;
+        const scale = 1 + winP * 1.35;
         cinemaWindow.style.transform = `scale(${scale.toFixed(4)})`;
         cinemaWindow.style.opacity = String((1 - winP).toFixed(3));
       }
 
-      // 5. Profile & portrait emerge seamlessly over same continuous landscape (60% -> 94%)
-      const revP = clamp01((progress - 0.60) / 0.34);
+      // 5. Profile & portrait emerge seamlessly over same continuous dusk horizon (0.60 -> 1.0)
+      const revP = clamp01((journeyProgress - 0.58) / 0.42);
       if (cinemaReveal) {
         cinemaReveal.style.opacity = String(revP.toFixed(3));
         cinemaReveal.style.transform = `translateY(${((1 - revP) * 28).toFixed(1)}px)`;
-        cinemaReveal.classList.toggle('is-interactive', revP > 0.35);
+        cinemaReveal.classList.toggle('is-interactive', revP > 0.45);
       }
       if (cinemaSticky) {
-        cinemaSticky.classList.toggle('is-revealed', revP > 0.35);
+        cinemaSticky.classList.toggle('is-revealed', revP > 0.45);
       }
     }
 
-    // Trigger journey on button click OR touching/clicking anywhere on the initial train window
+    function animateJourneyTo(targetProgress, durationMs = 2600) {
+      if (journeyRaf) cancelAnimationFrame(journeyRaf);
+      const startProgress = journeyProgress;
+      const delta = targetProgress - startProgress;
+      if (Math.abs(delta) < 0.001) {
+        renderCinemaState(targetProgress);
+        journeyRunning = false;
+        return;
+      }
+      journeyRunning = true;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const tNorm = clamp01((now - startTime) / durationMs);
+        const eased = easeInOutQuart(tNorm);
+        renderCinemaState(startProgress + delta * eased);
+        if (tNorm < 1) {
+          journeyRaf = requestAnimationFrame(tick);
+        } else {
+          journeyRaf = null;
+          journeyRunning = false;
+        }
+      }
+      journeyRaf = requestAnimationFrame(tick);
+    }
+
+    // Trigger self-running journey on button click OR touching/clicking anywhere in window
     if (scrollCueBtn) {
       scrollCueBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        startInteractiveJourney();
+        animateJourneyTo(1, 2600);
       });
     }
     if (cinemaSticky) {
       cinemaSticky.addEventListener('click', (e) => {
-        if (window.scrollY < 100 && !e.target.closest('a, button')) {
-          startInteractiveJourney();
+        if (journeyProgress < 0.5 && !e.target.closest('a, button')) {
+          animateJourneyTo(1, 2600);
         }
       });
     }
+    if (replayMiniBtn) {
+      replayMiniBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        animateJourneyTo(0, 900);
+      });
+    }
 
-    // Trigger journey automatically when user scrolls slightly downward from the top
+    // If user clicks any nav link while still inside window, reveal instantly so navigation never stalls
+    document.querySelectorAll('.nav-links a, .dial-item-btn').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (journeyProgress < 1) renderCinemaState(1);
+      });
+    });
+
+    // Single slight wheel-down from top immediately runs the full journey automatically
     window.addEventListener(
       'wheel',
       (e) => {
-        if (e.deltaY > 6 && window.scrollY < 80 && !journeyTriggered && !journeyAnimating) {
+        if (window.scrollY <= 5 && journeyProgress < 1 && e.deltaY > 4) {
           e.preventDefault();
-          startInteractiveJourney();
-        } else if (e.deltaY < -10 && journeyAnimating) {
-          journeyAnimating = false; // allow user to cancel by scrolling up
+          if (!journeyRunning) animateJourneyTo(1, 2600);
         }
       },
       { passive: false }
     );
 
+    // Single touch swipe-up on mobile/tablet immediately runs the full journey automatically
     let touchStartY = 0;
     window.addEventListener(
       'touchstart',
@@ -1090,12 +1091,34 @@
       (e) => {
         if (!e.touches[0]) return;
         const delta = touchStartY - e.touches[0].clientY;
-        if (delta > 14 && window.scrollY < 80 && !journeyTriggered && !journeyAnimating) {
-          startInteractiveJourney();
+        if (window.scrollY <= 5 && journeyProgress < 1 && delta > 10) {
+          if (!journeyRunning) animateJourneyTo(1, 2400);
         }
       },
       { passive: true }
     );
+
+    // Keyboard ArrowDown / Space at top also triggers journey
+    window.addEventListener('keydown', (e) => {
+      if (
+        window.scrollY <= 5 &&
+        journeyProgress < 1 &&
+        (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') &&
+        !e.target.closest('input, textarea, select')
+      ) {
+        e.preventDefault();
+        if (!journeyRunning) animateJourneyTo(1, 2600);
+      }
+    });
+
+    // Floating navbar frosted glass state on scroll
+    function updateHeaderGlass() {
+      if (siteHeader) {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 36);
+      }
+    }
+    window.addEventListener('scroll', updateHeaderGlass, { passive: true });
+    updateHeaderGlass();
 
     // Subtle pointer parallax on the natural landscape (desktop only)
     if (cinemaBg && window.matchMedia('(pointer: fine)').matches) {
@@ -1110,9 +1133,32 @@
       );
     }
 
-    window.addEventListener('scroll', updateScrollCinema, { passive: true });
-    window.addEventListener('resize', updateScrollCinema, { passive: true });
-    updateScrollCinema();
+    // Subtle IntersectionObserver reveal for lower portfolio sections
+    const revealTargets = document.querySelectorAll('.console-section, .section');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealTargets.forEach((el) => {
+        el.classList.add('reveal-section');
+        io.observe(el);
+      });
+    }
+
+    // Initialize at train window (or straight to profile if opened with a hash anchor like #projects)
+    if (window.location.hash && window.location.hash !== '#top') {
+      renderCinemaState(1);
+    } else {
+      renderCinemaState(0);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

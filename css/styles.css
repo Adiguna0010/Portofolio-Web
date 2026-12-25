@@ -1910,18 +1910,18 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Interactive Scroll-Driven Train-Window Hero (Seamless Nature) ---------- */
+/* ---------- Interactive Auto-Run Train-Window Hero (100svh Single Stage) ---------- */
 .scroll-cinema {
   position: relative;
-  height: 245vh;
+  height: 100svh;
+  min-height: 620px;
   background: #08080a;
+  overflow: hidden;
 }
 
 .cinema-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 600px;
+  position: relative;
+  height: 100%;
   width: 100%;
   overflow: hidden;
   background: #08080a;
@@ -1965,8 +1965,8 @@ a {
   inset: 0;
   background:
     radial-gradient(ellipse 68% 60% at 72% 46%, rgba(255, 107, 26, 0.14), transparent 64%),
-    linear-gradient(180deg, rgba(8, 8, 10, 0.22) 0%, rgba(8, 8, 10, 0.35) 55%, rgba(8, 8, 10, 0.72) 100%);
-  opacity: 0.28;
+    linear-gradient(180deg, rgba(8, 8, 10, 0.24) 0%, rgba(8, 8, 10, 0.42) 55%, rgba(8, 8, 10, 0.82) 100%);
+  opacity: 0.26;
   will-change: opacity;
   pointer-events: none;
 }
@@ -1998,7 +1998,7 @@ a {
   text-shadow: 0 10px 36px rgba(0, 0, 0, 0.72);
 }
 
-/* Physical Metallic Train Window Aperture (Scrolls Open Smoothly) */
+/* Physical Metallic Train Window Aperture */
 .cinema-window {
   position: absolute;
   inset: 0;
@@ -2128,11 +2128,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 11px 22px;
   border-radius: var(--radius-full);
-  background: rgba(12, 12, 16, 0.58);
+  background: rgba(12, 12, 16, 0.62);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f4f4f5;
   font-size: 13.5px;
   font-weight: 600;
@@ -2152,6 +2152,7 @@ a {
   z-index: 5;
   display: flex;
   align-items: center;
+  padding-top: var(--header-h);
   opacity: 0;
   transform: translateY(28px);
   pointer-events: none;
@@ -2215,26 +2216,36 @@ a {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
-.train-reveal-meta {
+/* Editorial Three-Column Proof Metrics (Awwwards Dark Minimalist Standard) */
+.train-reveal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 520px;
+}
+
+.metric-cell {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metric-num {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: #d4d4d8;
-}
-
-.train-reveal-meta strong {
+  font-size: 18px;
+  font-weight: 700;
   color: #ffffff;
-  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.meta-sep {
-  color: var(--accent);
+.metric-label {
+  font-size: 12px;
+  color: rgba(244, 244, 245, 0.65);
 }
 
 .train-reveal-portrait {
@@ -2301,21 +2312,57 @@ a {
   background: var(--accent);
 }
 
+.cinema-replay-mini {
+  position: absolute;
+  left: clamp(20px, 3vw, 44px);
+  bottom: 24px;
+  z-index: 7;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(14, 14, 18, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(244, 244, 245, 0.72);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s var(--ease);
+}
+
+.cinema-replay-mini:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  transform: rotate(-30deg);
+}
+
 /* Soft bottom feather blending seamlessly into #08080a site body */
 .cinema-bottom-blend {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 120px;
+  height: 110px;
   z-index: 6;
   background: linear-gradient(180deg, transparent 0%, #08080a 100%);
   pointer-events: none;
 }
 
+/* Subtle section entrance animation */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 960px) {
   .scroll-cinema {
-    height: 185vh;
+    height: auto;
+    min-height: 100svh;
   }
   .cinema-window {
     grid-template-columns: 18px 1fr 18px;
@@ -2328,15 +2375,23 @@ a {
   .train-rivets {
     display: none;
   }
+  .cinema-reveal {
+    position: relative;
+    padding: calc(var(--header-h) + 28px) 0 64px;
+  }
   .train-reveal-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 24px;
   }
   .train-reveal-portrait {
     justify-content: flex-start;
   }
   .train-portrait-card {
-    max-width: 220px;
+    max-width: 240px;
+  }
+  .train-reveal-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 
