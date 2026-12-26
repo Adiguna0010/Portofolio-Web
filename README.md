@@ -4,7 +4,7 @@ Website portofolio interaktif untuk **Adiguna Nugroho Halomoan** (Elektronika In
 
 ## Fitur Utama
 - **Bilingual (`ID` / `EN`)** — *toggle* bahasa instan pada navigasi atas.
-- **Clean Editorial Light UI** — responsif di desktop, tablet, dan ponsel.
+- **Editorial & Precision Instrumentation UI** — antarmuka obsidian gelap dengan aksen *signal orange* (`#ff6b1a`), tipografi `Instrument Serif` + `IBM Plex Sans` + `IBM Plex Mono`, responsif di desktop, tablet, dan ponsel.
 - **Filter & Pencarian Proyek** — filter berdasarkan kategori (*Otomasi Industri*, *IoT & Embedded*, *Instrumentasi*, *Web & Software*) serta pencarian kata kunci.
 - **Galeri Detail Interaktif** — klik kartu proyek/kegiatan untuk membuka galeri multi-foto, keterangan teknis, dan tabel spesifikasi/pinout.
 - **Mode Admin Lokal (IndexedDB)** — tambah, edit, hapus **Proyek** & **Kegiatan**, unggah banyak foto sekaligus (*drag & drop* + kompresi otomatis), pilih *cover photo*, beri *caption*, serta **Ekspor / Impor JSON** untuk backup.

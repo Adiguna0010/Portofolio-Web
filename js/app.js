@@ -54,6 +54,11 @@
       .replace(/"/g, '&quot;');
   }
 
+  function safeExternalUrl(url) {
+    const trimmed = String(url || '').trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+  }
+
   function toast(msg) {
     const container = document.getElementById('toast-container');
     const el = document.createElement('div');
@@ -118,19 +123,21 @@
     }
   }
 
-  /* ---------- Render Skills ---------- */
+  /* ---------- Render Skills (Competencies Specification Ledger) ---------- */
   function renderSkills() {
     const wrap = document.getElementById('skills-stack');
     wrap.innerHTML = (window.PORTFOLIO_SKILLS || [])
       .map(
         (s) => `
-        <article class="skill-card">
-          <div class="skill-card-head">
-            <h3>${esc(t(s.titleKey))}</h3>
-            <span class="skill-index">${esc(s.index)}</span>
-          </div>
-          <div class="skill-tags">
-            ${s.tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}
+        <article class="skill-ledger-row">
+          <div class="skill-index">${esc(s.index)}</div>
+          <div class="skill-ledger-content">
+            <h3 class="skill-ledger-title">${esc(t(s.titleKey))}</h3>
+            <div class="skill-spec-list">
+              ${s.tags
+                .map((tag) => `<span class="skill-spec-item">${esc(tag)}</span>`)
+                .join('<span class="skill-spec-sep" aria-hidden="true">/</span>')}
+            </div>
           </div>
         </article>`
       )
@@ -184,7 +191,7 @@
     return haystack.includes(q);
   }
 
-  /* ---------- Render Projects Grid ---------- */
+  /* ---------- Render Projects Grid (Asymmetric Monograph) ---------- */
   function renderProjects() {
     const grid = document.getElementById('projects-grid');
     const projects = state.items.filter((i) => i.type === 'project' && matchesFilter(i));
@@ -198,25 +205,37 @@
       return;
     }
 
+    const isUnfiltered = state.activeCategory === 'all' && !state.searchQuery.trim();
+
     grid.innerHTML = projects
-      .map((item) => {
+      .map((item, idx) => {
         const cover = coverImage(item);
         const photoCount = (item.images || []).length;
         const title = localized(item.title);
         const summary = localized(item.summary);
+        const isFlagship = isUnfiltered && idx === 0;
+        const flagshipSpecs =
+          isFlagship && item.specs && item.specs.length > 0
+            ? `<dl class="flagship-specs">
+                ${item.specs
+                  .slice(0, 3)
+                  .map((s) => `<div class="flagship-spec-row"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`)
+                  .join('')}
+              </dl>`
+            : '';
         return `
-        <article class="card" data-item-id="${esc(item.id)}">
+        <article class="card ${isFlagship ? 'card--flagship' : ''}" data-item-id="${esc(item.id)}">
           <div class="card-media" data-open-detail="${esc(item.id)}">
             ${
               cover
-                ? `<img src="${esc(cover.url)}" alt="${esc(title)}" loading="lazy" />`
+                ? `<img src="${esc(cover.url)}" alt="${esc(title)}" loading="lazy" decoding="async" />`
                 : `<div class="card-media-placeholder">${esc(t('noImagesLabel'))}</div>`
             }
             ${item.status === 'draft' ? `<span class="draft-badge">${esc(t('draftBadge'))}</span>` : ''}
             ${
               photoCount > 0
                 ? `<span class="photo-count-badge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                       <circle cx="8.5" cy="8.5" r="1.5"></circle>
                       <polyline points="21 15 16 10 5 21"></polyline>
@@ -228,18 +247,23 @@
           </div>
           <div class="card-body">
             <div class="card-meta-row">
+              ${isFlagship ? `<span class="card-flagship-label">${esc(t('flagshipLabel'))}</span><span class="meta-sep" aria-hidden="true">·</span>` : ''}
               <span class="card-cat">${esc(catLabel(item.category))}</span>
               <span class="card-date">${esc(item.date || '')}</span>
             </div>
             <h3 class="card-title" data-open-detail="${esc(item.id)}">${esc(title)}</h3>
             <p class="card-summary">${esc(summary)}</p>
-            <div class="card-tags">
-              ${(item.tags || []).slice(0, 4).map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}
+            ${flagshipSpecs}
+            <div class="card-tech-list">
+              ${(item.tags || [])
+                .slice(0, isFlagship ? 5 : 4)
+                .map((tag) => `<span class="tech-item">${esc(tag)}</span>`)
+                .join('<span class="tech-sep" aria-hidden="true">/</span>')}
             </div>
             <div class="card-footer">
               <button type="button" class="card-link-btn" data-open-detail="${esc(item.id)}">
                 ${esc(t('viewDetail'))}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -248,13 +272,13 @@
                 state.isAdmin
                   ? `<div class="card-admin-actions">
                       <button type="button" class="icon-btn" data-edit-item="${esc(item.id)}" title="${esc(t('detailEditBtn'))}" aria-label="${esc(t('detailEditBtn'))}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                           <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                         </svg>
                       </button>
                       <button type="button" class="icon-btn danger" data-delete-item="${esc(item.id)}" title="${esc(t('removeBtn'))}" aria-label="${esc(t('removeBtn'))}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                           <polyline points="3 6 5 6 21 6"></polyline>
                           <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
                           <path d="M10 11v6"></path>
@@ -273,7 +297,7 @@
     bindCardActions(grid);
   }
 
-  /* ---------- Render Activities Timeline ---------- */
+  /* ---------- Render Activities Editorial Archive Index ---------- */
   function renderActivities() {
     const wrap = document.getElementById('activities-list');
     const activities = state.items.filter(
@@ -293,45 +317,39 @@
         const summary = localized(item.summary);
         return `
         <article class="activity-item" data-item-id="${esc(item.id)}">
-          <div class="activity-media" data-open-detail="${esc(item.id)}">
-            ${
-              cover
-                ? `<img src="${esc(cover.url)}" alt="${esc(title)}" loading="lazy" />`
-                : `<div class="card-media-placeholder">${esc(t('noImagesLabel'))}</div>`
-            }
-            ${item.status === 'draft' ? `<span class="draft-badge">${esc(t('draftBadge'))}</span>` : ''}
-            ${
-              photoCount > 0
-                ? `<span class="photo-count-badge">${esc(photoLabel(photoCount))}</span>`
-                : ''
-            }
+          <div class="activity-col-meta">
+            <span class="activity-date">${esc(item.date || '')}</span>
+            <span class="activity-cat">${esc(catLabel(item.category))}</span>
+            ${item.role ? `<span class="activity-role">${esc(item.role)}</span>` : ''}
           </div>
-          <div class="activity-body">
-            <div class="activity-meta">
-              <span class="card-cat">${esc(catLabel(item.category))}</span>
-              <span class="card-date">${esc(item.date || '')}</span>
-              ${item.role ? `<span class="card-date">· ${esc(item.role)}</span>` : ''}
-            </div>
+          <div class="activity-col-body">
             <h3 class="activity-title" data-open-detail="${esc(item.id)}">${esc(title)}</h3>
             <p class="activity-desc">${esc(summary)}</p>
             <div class="activity-footer">
-              <div class="card-tags" style="margin-bottom: 0;">
-                ${(item.tags || []).slice(0, 4).map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}
+              <div class="card-tech-list">
+                ${(item.tags || [])
+                  .slice(0, 4)
+                  .map((tag) => `<span class="tech-item">${esc(tag)}</span>`)
+                  .join('<span class="tech-sep" aria-hidden="true">/</span>')}
               </div>
-              <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="activity-actions">
                 <button type="button" class="card-link-btn" data-open-detail="${esc(item.id)}">
-                  ${esc(t('viewDetail'))} →
+                  ${esc(t('viewDetail'))}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
                 </button>
                 ${
                   state.isAdmin
                     ? `<button type="button" class="icon-btn" data-edit-item="${esc(item.id)}" aria-label="${esc(t('detailEditBtn'))}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                           <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                         </svg>
                       </button>
                       <button type="button" class="icon-btn danger" data-delete-item="${esc(item.id)}" aria-label="${esc(t('removeBtn'))}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                           <polyline points="3 6 5 6 21 6"></polyline>
                           <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
                         </svg>
@@ -340,6 +358,19 @@
                 }
               </div>
             </div>
+          </div>
+          <div class="activity-media" data-open-detail="${esc(item.id)}">
+            ${
+              cover
+                ? `<img src="${esc(cover.url)}" alt="${esc(title)}" loading="lazy" decoding="async" />`
+                : `<div class="card-media-placeholder">${esc(t('noImagesLabel'))}</div>`
+            }
+            ${item.status === 'draft' ? `<span class="draft-badge">${esc(t('draftBadge'))}</span>` : ''}
+            ${
+              photoCount > 0
+                ? `<span class="photo-count-badge">${esc(photoLabel(photoCount))}</span>`
+                : ''
+            }
           </div>
         </article>`;
       })
@@ -423,7 +454,7 @@
 
     const specsHtml =
       item.specs && item.specs.length > 0
-        ? `<h4 style="margin: 18px 0 8px; font-size: 14px; font-weight: 700;">${esc(t('detailSpecsTitle'))}</h4>
+        ? `<h4 class="detail-specs-heading">${esc(t('detailSpecsTitle'))}</h4>
            <table class="specs-table">
              <tbody>
                ${item.specs
@@ -436,23 +467,26 @@
     document.getElementById('detail-modal-body').innerHTML = `
       ${galleryHtml}
       <div class="detail-meta-bar">
-        <span class="tag tag-accent">${esc(catLabel(item.category))}</span>
-        <span class="tag">${esc(item.date || '')}</span>
-        ${item.role ? `<span style="font-size: 13px; color: var(--ink-muted);">${esc(item.role)}</span>` : ''}
+        <span class="detail-cat-badge">${esc(catLabel(item.category))}</span>
+        <span class="detail-date-badge">${esc(item.date || '')}</span>
+        ${item.role ? `<span class="detail-role-meta">${esc(item.role)}</span>` : ''}
       </div>
       <h2 class="detail-heading">${esc(title)}</h2>
       <div class="detail-prose">${esc(localized(item.description))}</div>
       ${specsHtml}
-      <div class="card-tags">
-        ${(item.tags || []).map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}
+      <div class="card-tech-list detail-tech-list">
+        ${(item.tags || [])
+          .map((tag) => `<span class="tech-item">${esc(tag)}</span>`)
+          .join('<span class="tech-sep" aria-hidden="true">/</span>')}
       </div>
     `;
 
+    const externalUrl = safeExternalUrl(item.externalUrl);
     const footer = document.getElementById('detail-modal-footer');
     footer.innerHTML = `
       ${
-        item.externalUrl
-          ? `<a href="${esc(item.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="margin-right: auto;">
+        externalUrl
+          ? `<a href="${esc(externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm detail-ext-link">
               ${esc(t('detailOpenExternal'))} ↗
             </a>`
           : ''
@@ -515,8 +549,12 @@
   /* ---------- Editor Modal (Add / Edit + Multi-Image Upload) ---------- */
   function switchEditorFormLang(lang) {
     state.editorFormLang = lang;
-    document.getElementById('form-tab-id').classList.toggle('active', lang === 'id');
-    document.getElementById('form-tab-en').classList.toggle('active', lang === 'en');
+    const tabId = document.getElementById('form-tab-id');
+    const tabEn = document.getElementById('form-tab-en');
+    tabId.classList.toggle('active', lang === 'id');
+    tabEn.classList.toggle('active', lang === 'en');
+    tabId.setAttribute('aria-selected', String(lang === 'id'));
+    tabEn.setAttribute('aria-selected', String(lang === 'en'));
     document.getElementById('form-fields-id').hidden = lang !== 'id';
     document.getElementById('form-fields-en').hidden = lang !== 'en';
   }
@@ -695,12 +733,29 @@
     toast(t('toastExported'));
   }
 
+  function isValidImportItem(item) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+    if (typeof item.id !== 'string' || item.id.trim().length === 0) return false;
+    if (item.type !== 'project' && item.type !== 'activity') return false;
+    if (typeof item.title === 'string') {
+      return item.title.trim().length > 0;
+    }
+    if (item.title && typeof item.title === 'object' && !Array.isArray(item.title)) {
+      const idTitle = typeof item.title.id === 'string' ? item.title.id.trim() : '';
+      const enTitle = typeof item.title.en === 'string' ? item.title.en.trim() : '';
+      return idTitle.length > 0 || enTitle.length > 0;
+    }
+    return false;
+  }
+
   async function handleImport(file) {
     if (!file) return;
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (!Array.isArray(parsed)) throw new Error('Invalid format');
+      if (!Array.isArray(parsed) || parsed.length === 0 || !parsed.every(isValidImportItem)) {
+        throw new Error('Invalid format');
+      }
       await window.PortfolioStorage.replaceAll(parsed);
       state.items = await window.PortfolioStorage.getAllItems();
       renderProjects();
@@ -856,6 +911,7 @@
     let activeDialIndex = 0;
 
     function setDialActive(index) {
+      if (!dialButtons.length) return;
       activeDialIndex = ((index % dialButtons.length) + dialButtons.length) % dialButtons.length;
       const deg = activeDialIndex * (360 / dialButtons.length);
       if (dialArc) dialArc.style.transform = `rotate(${deg}deg)`;
@@ -887,6 +943,7 @@
 
     if (dialKnob) {
       dialKnob.addEventListener('click', () => {
+        if (!dialButtons.length) return;
         const nextIdx = (activeDialIndex + 1) % dialButtons.length;
         setDialActive(nextIdx);
         const nextBtn = dialButtons[nextIdx];
@@ -900,9 +957,9 @@
       });
     }
 
-    // Vertical Scroll Telemetry Gauge
-    const gaugeVal = document.getElementById('scroll-gauge-value');
-    const gaugeFill = document.getElementById('scroll-gauge-fill');
+    // Header Reading Progress Bar & Active Section Sync
+    const progressFill = document.getElementById('scroll-progress-fill');
+    const navSectionLinks = Array.from(document.querySelectorAll('#nav-links a[data-section]'));
     const sectionOrder = [
       { id: 'top', idx: 0 },
       { id: 'about', idx: 1 },
@@ -913,19 +970,25 @@
 
     function updateScrollTelemetry() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
-      if (gaugeVal) gaugeVal.textContent = String(pct).padStart(2, '0');
-      if (gaugeFill) gaugeFill.style.height = `${Math.max(4, pct)}%`;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      if (progressFill) {
+        progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
 
-      // Update dial active section cleanly while scrolling
+      // Sync active nav link & optional dial while scrolling
       let currentIdx = 0;
+      let currentId = 'top';
       for (const s of sectionOrder) {
         const el = document.getElementById(s.id);
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
           currentIdx = s.idx;
+          currentId = s.id;
         }
       }
-      if (currentIdx !== activeDialIndex && activeDialIndex !== 5) {
+      navSectionLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('data-section') === currentId);
+      });
+      if (dialButtons.length && currentIdx !== activeDialIndex && activeDialIndex !== 5) {
         setDialActive(currentIdx);
       }
     }
@@ -946,6 +1009,7 @@
     const scrollCueBtn = document.getElementById('cinema-scroll-cue');
     const replayMiniBtn = document.getElementById('cinema-replay-mini');
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let journeyProgress = 0; // 0 = inside train window, 1 = profile revealed
     let journeyRaf = null;
     let journeyRunning = false;
@@ -962,7 +1026,7 @@
       journeyProgress = clamp01(p);
 
       // 1. Horizontal train departure pan + subtle depth zoom on single natural landscape
-      if (cinemaPanStrip) {
+      if (cinemaPanStrip && !prefersReducedMotion) {
         const panX = -(journeyProgress * 22);
         const scale = 1.02 + journeyProgress * 0.13;
         cinemaPanStrip.style.transform = `translate3d(${panX.toFixed(2)}%, 0, 0) scale(${scale.toFixed(4)})`;
@@ -1013,6 +1077,12 @@
 
     function animateJourneyTo(targetProgress, durationMs = 2600) {
       if (journeyRaf) cancelAnimationFrame(journeyRaf);
+      if (prefersReducedMotion || durationMs <= 0) {
+        renderCinemaState(targetProgress);
+        journeyRaf = null;
+        journeyRunning = false;
+        return;
+      }
       const startProgress = journeyProgress;
       const delta = targetProgress - startProgress;
       if (Math.abs(delta) < 0.001) {
@@ -1053,8 +1123,8 @@
     }
     if (replayMiniBtn) {
       replayMiniBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        animateJourneyTo(0, 900);
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        animateJourneyTo(0, prefersReducedMotion ? 0 : 900);
       });
     }
 
@@ -1069,7 +1139,12 @@
     window.addEventListener(
       'wheel',
       (e) => {
-        if (window.scrollY <= 5 && journeyProgress < 1 && e.deltaY > 4) {
+        if (
+          window.scrollY <= 5 &&
+          journeyProgress < 1 &&
+          e.deltaY > 4 &&
+          !document.querySelector('.modal-backdrop.open')
+        ) {
           e.preventDefault();
           if (!journeyRunning) animateJourneyTo(1, 2600);
         }
@@ -1091,7 +1166,12 @@
       (e) => {
         if (!e.touches[0]) return;
         const delta = touchStartY - e.touches[0].clientY;
-        if (window.scrollY <= 5 && journeyProgress < 1 && delta > 10) {
+        if (
+          window.scrollY <= 5 &&
+          journeyProgress < 1 &&
+          delta > 10 &&
+          !document.querySelector('.modal-backdrop.open')
+        ) {
           if (!journeyRunning) animateJourneyTo(1, 2400);
         }
       },
@@ -1104,7 +1184,8 @@
         window.scrollY <= 5 &&
         journeyProgress < 1 &&
         (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') &&
-        !e.target.closest('input, textarea, select')
+        !e.target.closest('input, textarea, select') &&
+        !document.querySelector('.modal-backdrop.open')
       ) {
         e.preventDefault();
         if (!journeyRunning) animateJourneyTo(1, 2600);
@@ -1121,7 +1202,7 @@
     updateHeaderGlass();
 
     // Subtle pointer parallax on the natural landscape (desktop only)
-    if (cinemaBg && window.matchMedia('(pointer: fine)').matches) {
+    if (cinemaBg && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
       window.addEventListener(
         'mousemove',
         (e) => {
@@ -1153,8 +1234,8 @@
       });
     }
 
-    // Initialize at train window (or straight to profile if opened with a hash anchor like #projects)
-    if (window.location.hash && window.location.hash !== '#top') {
+    // Initialize at train window (or straight to profile if reduced motion or hash anchor like #projects)
+    if (prefersReducedMotion || (window.location.hash && window.location.hash !== '#top')) {
       renderCinemaState(1);
     } else {
       renderCinemaState(0);
